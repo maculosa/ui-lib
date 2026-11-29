@@ -10,3 +10,12 @@ export const ProListPlugin: Plugin = {
 export {
   ProList,
 }
+
+export type {
+  ProListRequest,
+  ProListRequestParams,
+  ProListRequestResult,
+  ProListRowKey,
+  ProListItemRender,
+  ProListInstance,
+} from './src/types'

@@ -122,6 +122,9 @@ declare global {
   export type { ModalFormColumn, ModalFormEmits, ModalFormExpose, ModalFormFooterScope, ModalFormProps } from './components/ModalForm/index'
   import('./components/ModalForm/index')
   // @ts-ignore
+  export type { ProListRequest, ProListRequestParams, ProListRequestResult, ProListRowKey, ProListItemRender, ProListInstance } from './components/ProList/index'
+  import('./components/ProList/index')
+  // @ts-ignore
   export type { ProTableRequest, ProTableRequestParams, ProTableRequestResult, ProTableSorter, ProTableInstance } from './components/ProTable/index'
   import('./components/ProTable/index')
   // @ts-ignore
