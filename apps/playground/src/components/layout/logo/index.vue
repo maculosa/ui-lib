@@ -7,25 +7,42 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 <template>
   <RouterLink to="/" class="bm-logo" :aria-label="t('common.brandHome')">
     <svg class="bm-logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#f04e23" />
-      <path
-        d="M14 27 L17.5 12 L27 20.5 Q32 18 37 20.5 L46.5 12 L50 27 Q52 31.5 52 36 Q52 50.5 32 50.5 Q12 50.5 12 36 Q12 31.5 14 27 Z"
-        fill="#fbfaf6"
-      />
-      <path
-        d="M26 22.5 L27.6 27.5 M32 21.5 L32 27.5 M38 22.5 L36.4 27.5"
-        stroke="#f04e23"
-        stroke-width="2.6"
-        stroke-linecap="round"
-      />
-      <circle cx="24" cy="34" r="3.1" fill="#1c1a15" />
-      <circle cx="40" cy="34" r="3.1" fill="#1c1a15" />
-      <path
-        d="M28.5 41.5 Q32 44.5 35.5 41.5"
-        stroke="#1c1a15"
-        stroke-width="2.2"
+      <defs>
+        <linearGradient id="bm-tile" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1d1811" />
+          <stop offset="1" stop-color="#0a0806" />
+        </linearGradient>
+        <linearGradient
+          id="bm-ink"
+          gradientUnits="userSpaceOnUse"
+          x1="18.45"
+          y1="0"
+          x2="47.55"
+          y2="0"
+        >
+          <stop offset="0.5" stop-color="#f4f3ef" />
+          <stop offset="0.5" stop-color="#f04e23" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#bm-tile)" />
+      <rect
+        x="0.6"
+        y="0.6"
+        width="62.8"
+        height="62.8"
+        rx="14.4"
         fill="none"
+        stroke="#f4f3ef"
+        stroke-opacity="0.08"
+      />
+      <path
+        d="M20 46C20 20.67 33 20.67 33 46C33 20.67 46 20.67 46 46"
+        transform="translate(-1 -4.5) translate(33 36.5) scale(1.35) translate(-33 -36.5)"
+        fill="none"
+        stroke="url(#bm-ink)"
+        stroke-width="3.1"
         stroke-linecap="round"
+        stroke-linejoin="round"
       />
     </svg>
     <span class="bm-logo-word">
@@ -46,7 +63,6 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 .bm-logo-mark {
   width: 36px;
   height: 36px;
-  border-radius: 9px;
   transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
 }
 .bm-logo:hover .bm-logo-mark {
@@ -59,19 +75,23 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 }
 .bm-logo-name {
   font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--color-foreground);
 }
 .bm-logo-name em {
   font-style: normal;
-  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  vertical-align: 0.46em;
   margin-left: 2px;
+  color: var(--color-primary);
 }
 .bm-logo-sub {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   color: var(--color-foreground-tertiary);
   text-transform: uppercase;
 }
