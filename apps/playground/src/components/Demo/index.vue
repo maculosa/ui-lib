@@ -251,6 +251,12 @@ function openInNewTab() {
   border-radius: 0;
 }
 
+@media (max-width: 1023px) {
+  .bm-demo-preview {
+    overflow-x: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .bm-demo-head {
     flex-direction: column;

@@ -88,6 +88,9 @@ export default defineConfig({
             lang
           )}</span></div><pre><code class="hljs">${code}</code></pre></div>`;
         };
+        // 表格外包滚动容器：宽表在窄屏横向滚动，避免撑大移动端布局视口
+        md.renderer.rules.table_open = () => '<div class="bm-table-scroll"><table>\n';
+        md.renderer.rules.table_close = () => '</table></div>\n';
       },
     }),
     VueRouter({

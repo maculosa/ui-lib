@@ -365,3 +365,11 @@ body {
   .bm-marquee-track { animation: none; }
   .bm-blink { animation: none; }
 }
+/* --- 窄屏演示适配 --- */
+@media (max-width: 640px) {
+  .n-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+  }
+}

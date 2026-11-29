@@ -298,6 +298,20 @@
   color: var(--bm-code-fg);
 }
 
+/* --- 表格滚动容器（markdown 表格统一包裹，宽表在窄屏内滚动） --- */
+.bm-table-scroll {
+  margin: 20px 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.bm-table-scroll > table {
+  margin: 0;
+  border: none;
+  min-width: 100%;
+}
+
 /* --- 响应式 --- */
 @media (max-width: 640px) {
   :is(.medium-content, .markdown-body, .prose) h1 {

@@ -128,7 +128,8 @@ watch(
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 14px;
+    min-height: 40px;
+    padding: 7px 16px;
     border: 1px solid var(--color-divider);
     border-radius: 999px;
     background: var(--color-surface);

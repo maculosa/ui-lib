@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWindowScroll } from '@vueuse/core'
 import Logo from '@/components/layout/logo/index.vue'
@@ -26,6 +26,14 @@ watch(
     isShowNav.value = false
   },
 )
+
+watch(isShowNav, open => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+})
 
 function handleNavClick(url: string) {
   router.push(url)
@@ -70,6 +78,8 @@ function isActive(url: string) {
         </div>
       </div>
     </div>
+
+    <div v-if="isShowNav" class="bm-drawer-mask" @click="isShowNav = false"></div>
 
     <Transition name="bm-drawer">
       <div v-if="isShowNav" class="bm-drawer">
@@ -163,14 +173,23 @@ function isActive(url: string) {
   width: 18px;
   height: 18px;
 }
+.bm-drawer-mask {
+  position: absolute;
+  top: var(--layout-header-height);
+  left: 0;
+  right: 0;
+  height: calc(100svh - var(--layout-header-height));
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-foreground) 36%, transparent);
+}
 .bm-drawer {
   position: absolute;
   top: var(--layout-header-height);
   left: 0;
   right: 0;
-  background: color-mix(in srgb, var(--color-background) 94%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  max-height: calc(100svh - var(--layout-header-height));
+  overflow-y: auto;
+  background: var(--color-background);
   border-bottom: 1px solid var(--color-divider);
   box-shadow: 0 16px 40px var(--color-shadow);
 }
@@ -235,6 +254,49 @@ function isActive(url: string) {
   }
   .bm-header-mobile {
     display: flex;
+    gap: 6px;
+  }
+  .bm-header-inner {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .bm-header-inner :deep(.bm-logo) {
+    gap: 8px;
+  }
+  .bm-header-inner :deep(.bm-logo-sub) {
+    display: none;
+  }
+  .bm-header-inner :deep(.bm-logo-name) {
+    font-size: 16px;
+  }
+  .bm-header-mobile :deep(.bm-theme-btn),
+  .bm-header-mobile :deep(.bm-search-trigger.compact),
+  .bm-header-mobile :deep(.bm-locale-btn) {
+    height: 40px;
+  }
+  .bm-header-mobile :deep(.bm-theme-btn),
+  .bm-header-mobile :deep(.bm-search-trigger.compact) {
+    width: 40px;
+  }
+  .bm-menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .bm-header-mobile :deep(.bm-locale-text) {
+    display: none;
+  }
+  .bm-header-mobile :deep(.bm-locale-btn) {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .bm-header-inner :deep(.bm-logo-word) {
+    display: none;
   }
 }
 </style>
