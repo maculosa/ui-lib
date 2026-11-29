@@ -120,6 +120,7 @@ const catalog: CatalogItem[] = [
     name: 'ProList',
     descKey: 'proList',
     category: 'display',
+    url: '/procomponent/ProList',
     tags: ['List'],
   },
   {

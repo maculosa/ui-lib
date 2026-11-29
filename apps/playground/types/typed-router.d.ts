@@ -233,6 +233,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/en/procomponent/ProList': RouteRecordInfo<
+      '/en/procomponent/ProList',
+      '/en/procomponent/ProList',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/en/procomponent/ProTable': RouteRecordInfo<
       '/en/procomponent/ProTable',
       '/en/procomponent/ProTable',
@@ -397,6 +404,13 @@ declare module 'vue-router/auto-routes' {
     '/procomponent/ProLayout': RouteRecordInfo<
       '/procomponent/ProLayout',
       '/procomponent/ProLayout',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/procomponent/ProList': RouteRecordInfo<
+      '/procomponent/ProList',
+      '/procomponent/ProList',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -650,6 +664,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/pages/en/procomponent/ProList.md': {
+      routes:
+        | '/en/procomponent/ProList'
+      views:
+        | never
+    }
     'src/pages/en/procomponent/ProTable.md': {
       routes:
         | '/en/procomponent/ProTable'
@@ -791,6 +811,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/procomponent/ProLayout.md': {
       routes:
         | '/procomponent/ProLayout'
+      views:
+        | never
+    }
+    'src/pages/procomponent/ProList.md': {
+      routes:
+        | '/procomponent/ProList'
       views:
         | never
     }
