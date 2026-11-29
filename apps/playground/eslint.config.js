@@ -32,6 +32,8 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
+        // 示例中的 <script setup lang="tsx"> 需要 JSX 解析
+        ecmaFeatures: { jsx: true },
       },
     },
   },
