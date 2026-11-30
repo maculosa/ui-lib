@@ -40,7 +40,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm run version-packages
-          release: pnpm run release:only # changeset publish --registry=https://registry.npmjs.org/
+          publish: pnpm run release:only # changeset publish --registry=https://registry.npmjs.com/
           setupGitUser: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
