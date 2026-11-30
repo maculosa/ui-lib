@@ -22,6 +22,14 @@ export const proDescriptionsProps = {
     type: Array as PropType<ProDescriptionsColumn[]>,
     default: () => [],
   },
+  emptyText: {
+    type: String,
+    default: '-',
+  },
+  labelWidth: {
+    type: [Number, String] as PropType<number | string>,
+    default: undefined,
+  },
 }
 
 export type ProDescriptionsProps = ExtractPropTypes<typeof proDescriptionsProps>

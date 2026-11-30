@@ -1,15 +1,34 @@
 import { NDescriptions, NDescriptionsItem } from 'naive-ui'
+import type { CSSProperties } from 'vue'
 import { computed, defineComponent } from 'vue'
 import { proDescriptionsProps } from './types'
+
+function isEmptyValue(value: unknown) {
+  return value === null || value === undefined || value === ''
+}
 
 export default defineComponent({
   name: 'ProDescriptions',
   props: proDescriptionsProps,
   setup(props) {
     const descriptionsPassThrough = computed(() => {
-      const { data, columns, ...rest } = props
-      return rest
+      const { data, columns, emptyText, labelWidth, ...rest } = props
+      if (labelWidth === undefined) {
+        return rest
+      }
+
+      const width = typeof labelWidth === 'number' ? `${labelWidth}px` : labelWidth
+      const { labelStyle, ...others } = rest
+      if (!labelStyle) {
+        return { ...others, labelStyle: { width } }
+      }
+      if (typeof labelStyle === 'string') {
+        return { ...others, labelStyle: `${labelStyle.trim().replace(/;?$/, ';')}width:${width}` }
+      }
+      return { ...others, labelStyle: { ...(labelStyle as CSSProperties), width } }
     })
+
+    const renderValue = (value: unknown) => (isEmptyValue(value) ? props.emptyText : value)
 
     return () => (
       <NDescriptions {...descriptionsPassThrough.value}>
@@ -32,7 +51,7 @@ export default defineComponent({
                 label={item.title}
                 span={item.span}
               >
-                {props.data[item.key]}
+                {renderValue(props.data[item.key])}
               </NDescriptionsItem>
             )
           }
