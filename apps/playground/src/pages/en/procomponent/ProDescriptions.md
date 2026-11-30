@@ -25,6 +25,8 @@ This page describes the behavior of the current source in this repository.
 
 - **Config rendering**: `columns[].key` maps to a `data` field; items render in order with `title` as the label
 - **Value fallback**: without `render`, the component renders `data[key]` directly; missing fields render as empty
+- **Empty placeholder**: without `render`, `null` / `undefined` / empty-string values show `emptyText` (default `-`)
+- **Label width**: `labelWidth` unifies label width (numbers are treated as px) and merges with any existing `labelStyle`
 - **Custom rendering**: `render(value)` receives the field value and may return any VNode or text, such as an `NTag`, link or button
 - **Column spanning**: `columns[].span` is passed to `NDescriptionsItem` and works with or without borders
 - **Layout pass-through**: `title`, `column` (items per row), `labelPlacement`, `labelAlign`, `separator`, `size`, `bordered` and label / content style classes are all passed through
@@ -105,7 +107,7 @@ Without `column`, each row shows 3 items; `labelPlacement` defaults to `top` and
 
 ### Default value
 
-Without `render`, the component renders `data[key]` directly. Strings and numbers are output as-is; `undefined` / `null` render as empty.
+Without `render`, the component renders `data[key]` directly. Strings and numbers are output as-is; `null`, `undefined` or an empty string shows `emptyText` (default `-`).
 
 ```ts
 const columns = [
@@ -133,7 +135,7 @@ const columns: ProDescriptionsColumn[] = [
 ]
 ```
 
-If `render` returns `undefined`, the item content is empty. Strings, numbers and VNodes are all valid return values.
+If `render` returns `undefined`, the item content is empty; it does not fall back to `emptyText`.
 
 ### Column spanning
 
@@ -169,6 +171,23 @@ All props other than `data` and `columns` are passed to `NDescriptions` as-is:
 
 Non-prop attributes such as `class` and `style` fall through to the inner `NDescriptions` root element.
 
+### Label width and empty placeholder
+
+- `labelWidth` accepts `number | string`; numbers are treated as px. It is merged into `labelStyle`, so a `width` in `labelStyle` is overridden
+- `labelWidth` is most useful with `labelPlacement="left"`; in `top` layout it applies to the whole label row
+- `emptyText` only affects columns without `render`; whatever `render` returns is rendered as-is
+
+```vue
+<ProDescriptions
+  :column="2"
+  label-placement="left"
+  :label-width="96"
+  empty-text="N/A"
+  :columns="columns"
+  :data="data"
+/>
+```
+
 > `columns` is reserved for the column config. `NDescriptions`' numeric `columns` prop is not usable; use `column` for the item count per row.
 
 ## States and slots
@@ -184,7 +203,7 @@ ProDescriptions provides no extra states and does not forward slots:
 ### Basic usage
 
 <Demo title="data + columns config rendering"
-desc="Each column's key maps to a data field and title becomes the label. Two items per row; the address spans two columns via span."
+desc="Each column's key maps to a data field and title becomes the label. Two items per row; labelWidth aligns left labels, the address spans two columns, and the missing remark shows the emptyText placeholder."
 :raw="BasicRaw">
 
 <Basic />
@@ -219,6 +238,8 @@ desc="The first example is bordered with three columns and right-aligned labels;
 | --- | --- | --- | --- |
 | data | Description data source; keys map to `columns[].key` | `Record<string, any>` | `{}` |
 | columns | Column config, see Column below | `ProDescriptionsColumn[]` | `[]` |
+| emptyText | Placeholder for empty values; only applies to columns without `render` | `string` | `'-'` |
+| labelWidth | Label width, numbers treated as px, merged into `labelStyle` | `number \| string` | `undefined` |
 
 Other props (`title`, `column`, `labelPlacement`, `labelAlign`, `separator`, `size`, `bordered`, etc.) are passed to `NDescriptions`; see [Layout and pass-through](#layout-and-pass-through).
 
@@ -268,12 +289,13 @@ ProDescriptions has no `loading` prop, and `NDescriptions` supports no loading s
 ProDescriptions does not forward the `header` / `extra` slots. Use `NDescriptions` instead, or place your own title bar above the component.
 
 **A field is not showing.**
-Without `render`, the component renders `data[key]`. Make sure `columns[].key` matches the field name in `data` and the value is not `undefined` / `null`.
+Without `render`, the component renders `data[key]`; `null`, `undefined` or an empty string shows `emptyText` (default `-`) instead of being blank. Make sure `columns[].key` matches a field in `data`; pass `empty-text=""` to render nothing at all.
 
 ## Behavior
 
 - Rendering: iterate `columns` and create one `NDescriptionsItem` per entry; `label` comes from `title`, `span` from `span`
-- Value: with `render`, content is `render(data[key])`'s return value; otherwise `data[key]` is rendered directly
+- Value: with `render`, content is `render(data[key])`'s return value; otherwise `data[key]` is rendered, using `emptyText` for `null` / `undefined` / empty-string values
+- Label width: `labelWidth` is merged into `labelStyle`, numbers treated as px, overriding `labelStyle.width`
 - Pass-through: all props except `data` / `columns` go to `NDescriptions`; `columns` is reserved, so use `column` for the row count
 - Reactivity: items update when `data` or `columns` changes; replace the whole object or array to trigger updates
 - States and slots: no loading / empty state or instance methods, and no slot forwarding

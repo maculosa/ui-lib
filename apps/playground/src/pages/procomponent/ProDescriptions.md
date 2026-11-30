@@ -25,6 +25,8 @@ ProDescriptions 把「字段配置 + 数据渲染」收进一个组件：传入 
 
 - **配置渲染**：`columns[].key` 对应 `data` 字段，组件按顺序生成描述项，`title` 作为 label
 - **取值兜底**：未提供 `render` 时直接渲染 `data[key]`，字段缺失时内容为空
+- **空值占位**：未提供 `render` 且值为 `null` / `undefined` / 空字符串时展示 `emptyText`，默认 `-`
+- **label 宽度**：`labelWidth` 统一 label 宽度（数字按 px 处理），并与已有 `labelStyle` 合并
 - **自定义渲染**：`render(value)` 拿到字段值，返回任意 VNode / 文本，可放 `NTag`、链接、按钮等
 - **跨列**：`columns[].span` 原样传给 `NDescriptionsItem`，在 `bordered` 与无边框布局下均可跨列
 - **布局透传**：`title`、`column`（每行列数）、`labelPlacement`、`labelAlign`、`separator`、`size`、`bordered` 与 label / content 样式类均透传
@@ -105,7 +107,7 @@ const columns: ProDescriptionsColumn[] = [
 
 ### 默认取值
 
-未提供 `render` 时，组件直接渲染 `data[key]`。值为字符串或数字时原样输出，`undefined` / `null` 显示为空。
+未提供 `render` 时，组件直接渲染 `data[key]`。值为字符串或数字时原样输出；`null`、`undefined` 或空字符串显示 `emptyText`（默认 `-`）。
 
 ```ts
 const columns = [
@@ -133,7 +135,7 @@ const columns: ProDescriptionsColumn[] = [
 ]
 ```
 
-`render` 返回 `undefined` 时该描述项内容为空；返回字符串、数字或 VNode 都可以。
+`render` 返回 `undefined` 时该描述项内容为空，不会再回退到 `emptyText`。
 
 ### 跨列
 
@@ -169,6 +171,23 @@ const columns: ProDescriptionsColumn[] = [
 
 `class`、`style` 等非 prop 属性会落到内部 `NDescriptions` 根元素上。
 
+### label 宽度与空值占位
+
+- `labelWidth` 接收 `number | string`，数字按 px 处理；实现上合并进 `labelStyle`，因此 `labelStyle` 里的 `width` 会被覆盖
+- 仅在 `labelPlacement="left"` 时建议设置 `labelWidth`，`top` 布局下宽度作用于整行 label
+- `emptyText` 只作用于未提供 `render` 的列；`render` 返回什么就渲染什么
+
+```vue
+<ProDescriptions
+  :column="2"
+  label-placement="left"
+  :label-width="96"
+  empty-text="暂无"
+  :columns="columns"
+  :data="data"
+/>
+```
+
 > `columns` 已被组件用于列配置。`NDescriptions` 自带的数字型 `columns` 属性不可用，列数请使用 `column`。
 
 ## 状态与插槽
@@ -184,7 +203,7 @@ ProDescriptions 本身不提供额外状态，也不转发插槽：
 ### 基础用法
 
 <Demo title="data + columns 配置渲染"
-desc="columns 的 key 对应 data 字段，title 作为 label；每行两列，收货地址通过 span 跨两列。"
+desc="columns 的 key 对应 data 字段，title 作为 label；每行两列，labelWidth 对齐左侧标签，收货地址通过 span 跨两列，缺失的备注展示 emptyText 占位。"
 :raw="BasicRaw">
 
 <Basic />
@@ -219,6 +238,8 @@ desc="第一个示例为带边框、三列、label 右对齐；第二个为 labe
 | --- | --- | --- | --- |
 | data | 描述数据源，key 与 `columns[].key` 对应 | `Record<string, any>` | `{}` |
 | columns | 列配置，见下方 Column | `ProDescriptionsColumn[]` | `[]` |
+| emptyText | 空值占位文案，仅作用于未提供 `render` 的列 | `string` | `'-'` |
+| labelWidth | label 宽度，数字按 px 处理，合并进 `labelStyle` | `number \| string` | `undefined` |
 
 其余属性（`title`、`column`、`labelPlacement`、`labelAlign`、`separator`、`size`、`bordered` 等）透传给 `NDescriptions`，见[布局与透传](#布局与透传)。
 
@@ -268,12 +289,13 @@ ProDescriptions 没有 `loading` 属性，`NDescriptions` 也不支持加载态�
 ProDescriptions 不转发 `header` / `extra` 插槽。可以改用 `NDescriptions`，或在组件上方自行放一个标题栏。
 
 **某个字段没有显示？**
-未提供 `render` 时，组件渲染 `data[key]`；请确认 `columns[].key` 与 `data` 的字段名一致，且值不是 `undefined` / `null`。
+未提供 `render` 时，组件渲染 `data[key]`；值为 `null`、`undefined` 或空字符串时展示 `emptyText`（默认 `-`），不再是空白。请确认 `columns[].key` 与 `data` 的字段名一致；想彻底留空可以传 `empty-text=""`。
 
 ## 行为约定
 
 - 渲染：遍历 `columns`，为每项生成一个 `NDescriptionsItem`，`label` 取 `title`，`span` 取 `span`
-- 取值：存在 `render` 时以 `render(data[key])` 的返回值为内容；否则直接渲染 `data[key]`
+- 取值：存在 `render` 时以 `render(data[key])` 的返回值为内容；否则渲染 `data[key]`，值为 `null` / `undefined` / 空字符串时使用 `emptyText`
+- label 宽度：`labelWidth` 合并进 `labelStyle`，数字按 px 处理，`labelStyle.width` 会被覆盖
 - 透传：除 `data` / `columns` 外的 props 原样传给 `NDescriptions`；`columns` 被占用，列数使用 `column`
 - 响应式：`data`、`columns` 变化时描述项随之更新；替换整个数组或对象即可
 - 状态与插槽：不提供加载 / 空状态与实例方法，也不转发插槽

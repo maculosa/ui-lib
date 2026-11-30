@@ -17,6 +17,7 @@ const columns: ProDescriptionsColumn[] = [
   { title: '联系电话', key: 'phone' },
   { title: '订单金额', key: 'amount' },
   { title: '订单状态', key: 'status' },
+  { title: '备注', key: 'remark' },
   { title: '收货地址', key: 'address', span: 2 },
 ]
 </script>
@@ -27,6 +28,7 @@ const columns: ProDescriptionsColumn[] = [
     :column="2"
     size="medium"
     label-placement="left"
+    :label-width="96"
     :columns="columns"
     :data="data"
   />
