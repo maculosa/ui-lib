@@ -10,3 +10,8 @@ export const ProDescriptionsPlugin: Plugin = {
 export {
   ProDescriptions,
 }
+
+export type {
+  ProDescriptionsColumn,
+  ProDescriptionsProps,
+} from './src/types'
