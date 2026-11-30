@@ -4,6 +4,7 @@ meta:
 </route>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { t } from '@/locales'
 
 interface BlockItem {
@@ -56,6 +57,27 @@ const blocks: BlockItem[] = [
     tag: 'PLANNED',
   },
 ]
+
+/** 预览按 1920×1080 的标准桌面视口渲染，再整体缩放到卡片宽度 */
+const PREVIEW_WIDTH = 1920
+const gridRef = ref<HTMLElement | null>(null)
+
+function scaleThumbs() {
+  gridRef.value?.querySelectorAll<HTMLElement>('.block-thumb').forEach((thumb) => {
+    const iframe = thumb.querySelector('iframe')
+    if (!iframe) return
+    iframe.style.transform = `scale(${thumb.clientWidth / PREVIEW_WIDTH})`
+  })
+}
+
+onMounted(() => {
+  scaleThumbs()
+  window.addEventListener('resize', scaleThumbs)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', scaleThumbs)
+})
 </script>
 
 <template>
@@ -70,7 +92,7 @@ const blocks: BlockItem[] = [
       </p>
     </header>
 
-    <div class="blocks-grid">
+    <div ref="gridRef" class="blocks-grid">
       <article
         v-for="(block, index) in blocks"
         :key="block.name"
@@ -176,16 +198,15 @@ const blocks: BlockItem[] = [
 
 .block-thumb {
   position: relative;
-  height: 280px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--color-divider);
   background: #f6f4ee;
 }
 .block-thumb iframe {
-  width: 200%;
-  height: 200%;
+  width: 1920px;
+  height: 1080px;
   border: 0;
-  transform: scale(0.5);
   transform-origin: top left;
   pointer-events: none;
 }
