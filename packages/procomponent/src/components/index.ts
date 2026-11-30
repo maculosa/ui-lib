@@ -10,6 +10,7 @@ export * from "./ProList";
 export * from "./ProTable";
 export * from "./ProTabs";
 export * from "./ProText";
+export * from "./ProTree";
 export * from "./QueryFilter";
 export * from "./StepsForm";
 export * from "./Watermark";

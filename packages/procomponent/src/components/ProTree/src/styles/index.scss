@@ -1,0 +1,106 @@
+.bm-pro-tree {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &.is-bordered {
+    padding: 14px 16px;
+    border: 1px solid var(--bm-tree-border-color, #efeff5);
+    border-radius: 10px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bm-tree-title-color, inherit);
+  }
+
+  &__extra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  &__search {
+    flex: 1 1 180px;
+    min-width: 140px;
+    max-width: 320px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__body {
+    position: relative;
+    min-height: 60px;
+  }
+
+  &__node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__node-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__node-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    opacity: 0;
+    color: var(--bm-tree-action-color, inherit);
+    transition: opacity 0.15s ease;
+  }
+
+  &__node:hover &__node-actions,
+  &__node:focus-within &__node-actions {
+    opacity: 1;
+  }
+
+  // 节点行占满宽度，让操作区可以贴右，同时保持整行悬停背景
+  .n-tree-node {
+    width: 100%;
+  }
+
+  .n-tree-node-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .n-tree-node-content__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+}

@@ -36,6 +36,8 @@ declare global {
   const ProTabsPlugin: typeof import('./components/ProTabs/index').ProTabsPlugin
   const ProText: typeof import('./components/ProText/index').ProText
   const ProTextPlugin: typeof import('./components/ProText/index').ProTextPlugin
+  const ProTree: typeof import('./components/ProTree/index').ProTree
+  const ProTreePlugin: typeof import('./components/ProTree/index').ProTreePlugin
   const QueryFilter: typeof import('./components/QueryFilter/index').QueryFilter
   const QueryFilterPlugin: typeof import('./components/QueryFilter/index').QueryFilterPlugin
   const StepsForm: typeof import('./components/StepsForm/index').StepsForm
@@ -122,6 +124,9 @@ declare global {
   export type { ModalFormColumn, ModalFormEmits, ModalFormExpose, ModalFormFooterScope, ModalFormProps } from './components/ModalForm/index'
   import('./components/ModalForm/index')
   // @ts-ignore
+  export type { ProDescriptionsColumn, ProDescriptionsProps } from './components/ProDescriptions/index'
+  import('./components/ProDescriptions/index')
+  // @ts-ignore
   export type { ProListRequest, ProListRequestParams, ProListRequestResult, ProListRowKey, ProListItemRender, ProListInstance } from './components/ProList/index'
   import('./components/ProList/index')
   // @ts-ignore
@@ -133,6 +138,9 @@ declare global {
   // @ts-ignore
   export type { ProTextProps } from './components/ProText/src/types'
   import('./components/ProText/src/types')
+  // @ts-ignore
+  export type { ProTreeInstance, ProTreeFilter, ProTreeNodeActions, ProTreeNodeInfo, ProTreeKey } from './components/ProTree/index'
+  import('./components/ProTree/index')
   // @ts-ignore
   export type { FormConfig, QueryFilterValueType, QueryFilterColumn, QueryFilterFieldScope, QueryFilterActionsScope, QueryFilterProps, QueryFilterEmits, QueryFilterExpose } from './components/QueryFilter/src/types'
   import('./components/QueryFilter/src/types')
@@ -183,6 +191,8 @@ declare module 'vue' {
     readonly ProTabsPlugin: UnwrapRef<typeof import('./components/ProTabs/index')['ProTabsPlugin']>
     readonly ProText: UnwrapRef<typeof import('./components/ProText/index')['ProText']>
     readonly ProTextPlugin: UnwrapRef<typeof import('./components/ProText/index')['ProTextPlugin']>
+    readonly ProTree: UnwrapRef<typeof import('./components/ProTree/index')['ProTree']>
+    readonly ProTreePlugin: UnwrapRef<typeof import('./components/ProTree/index')['ProTreePlugin']>
     readonly QueryFilter: UnwrapRef<typeof import('./components/QueryFilter/index')['QueryFilter']>
     readonly QueryFilterPlugin: UnwrapRef<typeof import('./components/QueryFilter/index')['QueryFilterPlugin']>
     readonly StepsForm: UnwrapRef<typeof import('./components/StepsForm/index')['StepsForm']>
