@@ -115,6 +115,9 @@ export default defineConfig({
       layoutsDirs: "src/layouts",
       extensions: ["vue", "md"],
       defaultLayout: "default",
+      // 只有子路由都没声明布局时才给分组路由套默认布局，
+      // 否则 /en、/docs 这类无 index 的分组会被包两层 default 布局
+      inheritDefaultLayout: false,
       // 排除模式相对 layoutsDir 匹配，header 只是普通组件而非布局
       exclude: ["header/**"],
     }),

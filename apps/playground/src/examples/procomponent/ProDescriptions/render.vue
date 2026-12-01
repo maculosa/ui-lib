@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { ProDescriptions, type ProDescriptionsColumn } from '@banmao/procomponent'
-import { NButton, NTag } from 'naive-ui'
+import { NTag } from 'naive-ui'
 
 const data = {
   name: 'ProDescriptions',
@@ -34,9 +34,9 @@ const columns: ProDescriptionsColumn[] = [
     span: 2,
     render(value) {
       return (
-        <NButton text tag="a" type="primary" href={value} target="_blank" rel="noopener">
+        <a class="pro-desc-link" href={value} target="_blank" rel="noopener">
           {value}
-        </NButton>
+        </a>
       )
     },
   },
@@ -46,3 +46,13 @@ const columns: ProDescriptionsColumn[] = [
 <template>
   <ProDescriptions title="组件信息" :column="2" bordered :columns="columns" :data="data" />
 </template>
+
+<style scoped>
+.pro-desc-link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.pro-desc-link:hover {
+  text-decoration: underline;
+}
+</style>
