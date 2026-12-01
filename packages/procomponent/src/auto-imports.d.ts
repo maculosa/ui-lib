@@ -136,7 +136,7 @@ declare global {
   export type { ContextMenuCommand, PanelLoader, ProTabsContextMenuLabels, ProTabsDragGroup, ProTabsEmits, ProTabsInstance, ProTabsProps, ProTabsRouter, ProTabsSize, ProTabsTransferPayload, TabBadge, TabOption, VirtualWindow } from './components/ProTabs/index'
   import('./components/ProTabs/index')
   // @ts-ignore
-  export type { ProTextProps } from './components/ProText/src/types'
+  export type { ProTextType, ProTextProps, ProTextEmits } from './components/ProText/src/types'
   import('./components/ProText/src/types')
   // @ts-ignore
   export type { ProTreeInstance, ProTreeFilter, ProTreeNodeActions, ProTreeNodeInfo, ProTreeKey } from './components/ProTree/index'

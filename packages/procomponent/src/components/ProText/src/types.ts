@@ -1,5 +1,7 @@
 import type { PropType } from 'vue'
 
+export type ProTextType = 'default' | 'success' | 'info' | 'warning' | 'error'
+
 export interface ProTextProps {
   /**
    * 文本内容
@@ -7,30 +9,58 @@ export interface ProTextProps {
   text: string
 
   /**
-   * 是否可复制
+   * 是否展示复制按钮
    * @default false
    */
   copyable?: boolean
 
   /**
-   * 是否显示省略号
+   * 是否省略溢出文本，悬停可查看完整内容
    * @default false
    */
   ellipsis?: boolean
 
   /**
-   * 最大行数，超出后显示省略号
+   * 最大行数，超出后省略；数字字符串会被转换为数字
    * @default 1
    */
   lineClamp?: number | string
 
   /**
-   * 文本类型
-   * @default default
+   * 文本类型，透传给 NText
+   * @default 'default'
    */
-  type?: 'default' | 'success' | 'info' | 'warning' | 'error'
+  type?: ProTextType
+
+  /**
+   * 复制按钮的 title 与 aria-label
+   * @default '复制'
+   */
+  copyTooltip?: string
+
+  /**
+   * 复制成功后的 title 与 aria-label
+   * @default '已复制'
+   */
+  copiedTooltip?: string
 }
 
+export interface ProTextEmits {
+  /**
+   * 复制成功后触发，参数为复制的内容
+   */
+  (e: 'copy', text: string): void
+
+  /**
+   * 复制失败时触发
+   */
+  (e: 'copy-error', error: unknown): void
+}
+
+/**
+ * ProText 组件 Props 定义
+ * @const textProps
+ */
 export const textProps = {
   /**
    * 文本内容
@@ -40,7 +70,7 @@ export const textProps = {
     default: '',
   },
   /**
-   * 是否可复制
+   * 是否展示复制按钮
    * @default false
    */
   copyable: {
@@ -48,7 +78,7 @@ export const textProps = {
     default: false,
   },
   /**
-   * 是否省略
+   * 是否省略溢出文本
    * @default false
    */
   ellipsis: {
@@ -56,7 +86,7 @@ export const textProps = {
     default: false,
   },
   /**
-   * 行数
+   * 最大行数
    * @default 1
    */
   lineClamp: {
@@ -64,11 +94,27 @@ export const textProps = {
     default: 1,
   },
   /**
-   * 类型, 'default' | 'success' | 'info' | 'warning' | 'error'
-   * @default default
+   * 文本类型
+   * @default 'default'
    */
   type: {
     type: String as PropType<ProTextProps['type']>,
-    default: 'default'
-  }
+    default: 'default',
+  },
+  /**
+   * 复制按钮的 title 与 aria-label
+   * @default '复制'
+   */
+  copyTooltip: {
+    type: String as PropType<ProTextProps['copyTooltip']>,
+    default: '复制',
+  },
+  /**
+   * 复制成功后的 title 与 aria-label
+   * @default '已复制'
+   */
+  copiedTooltip: {
+    type: String as PropType<ProTextProps['copiedTooltip']>,
+    default: '已复制',
+  },
 }

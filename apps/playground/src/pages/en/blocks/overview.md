@@ -38,12 +38,12 @@ An advanced descriptions component for data display:
 
 ### ProText
 
-A text handling component that solves common text display problems:
+A text display component that solves common text display problems:
 
-- Automatic ellipsis
-- Copy support
-- Formatted display
-- Status markers
+- Automatic ellipsis with hover tooltip
+- One-click copy
+- Text types
+- Accessible copy button
 
 ### Watermark
 

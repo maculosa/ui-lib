@@ -220,7 +220,7 @@ Everything currently exported from the `@banmao/procomponent` entry is listed be
 | --- | --- |
 | [ProTable](/procomponent/ProTable) | Advanced table with query binding, column settings and inline editing |
 | [ProDescriptions](/procomponent/ProDescriptions) | Description list for detail views |
-| [ProText](/procomponent/ProText) | Text utilities: ellipsis, copy, formatting |
+| [ProText](/procomponent/ProText) | Text display: ellipsis, copy, text types |
 | `ProList` | List component |
 
 ### General
@@ -231,7 +231,7 @@ Everything currently exported from the `@banmao/procomponent` entry is listed be
 | [Watermark](/procomponent/watermark) | Watermark with text or image support |
 | `LinkDiagram` | Link diagram orchestration built on `@banmao/draw` |
 
-> Source directories for `TextClamp` and `Tour` exist, but they are **not exported from the entry** yet and cannot be imported from `@banmao/procomponent`. The same applies to sidebar entries marked as planned.
+> The source directory for `Tour` exists, but it is **not exported from the entry** yet and cannot be imported from `@banmao/procomponent`. The same applies to sidebar entries marked as planned.
 
 ## Hooks
 

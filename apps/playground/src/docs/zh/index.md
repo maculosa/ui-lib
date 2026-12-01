@@ -218,7 +218,7 @@ function handleSubmit(model: Record<string, unknown>) {
 | --- | --- |
 | [ProTable](/procomponent/ProTable) | 高级表格，支持查询联动、列设置、行内编辑 |
 | [ProDescriptions](/procomponent/ProDescriptions) | 描述列表，用于详情页数据展示 |
-| [ProText](/procomponent/ProText) | 文本处理，省略、复制、格式化 |
+| [ProText](/procomponent/ProText) | 文本展示，省略、复制、文本类型 |
 | `ProList` | 列表组件 |
 
 ### 通用
@@ -229,7 +229,7 @@ function handleSubmit(model: Record<string, unknown>) {
 | [Watermark](/procomponent/watermark) | 水印，支持文本与图片 |
 | `LinkDiagram` | 基于 `@banmao/draw` 的链路图编排 |
 
-> `TextClamp`、`Tour` 的源码目录虽然存在，但**尚未从入口导出**，当前无法从 `@banmao/procomponent` 引入。侧边栏中标记为「规划中」的条目同理。
+> `Tour` 的源码目录虽然存在，但**尚未从入口导出**，当前无法从 `@banmao/procomponent` 引入。侧边栏中标记为「规划中」的条目同理。
 
 ## Hooks
 

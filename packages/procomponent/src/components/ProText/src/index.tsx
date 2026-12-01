@@ -1,122 +1,141 @@
 import { useClipboard } from '@vueuse/core'
 import { NText, NTooltip } from 'naive-ui'
-import { computed, defineComponent, ref, toRef } from 'vue'
+import { computed, defineComponent, onBeforeUnmount, ref, toRef } from 'vue'
 import TextClamp from 'vue3-text-clamp'
-import BmIconCopy from '~icons/bm-icon/copy'
 import BmIconCheck from '~icons/bm-icon/check'
+import BmIconCopy from '~icons/bm-icon/copy'
 
 import { textProps } from './types'
 
 import './styles/css'
 
-const ProTextIcon = defineComponent({
-  name: 'ProTextIcon',
+const COPY_RESET_DELAY = 2500
+
+const ProTextCopyIcon = defineComponent({
+  name: 'ProTextCopyIcon',
   props: {
     copied: {
       type: Boolean,
       default: false,
-    }
+    },
   },
   setup(props) {
-    
-    return () => {
-      if (props.copied) {
-        return <BmIconCheck style="color: #22c55e; font-size: 18px;" />
-      } else {
-        return <BmIconCopy style="color: #3b82f6; font-size: 18px;" />
-      }
-    }
-  }
+    return () => (props.copied ? <BmIconCheck /> : <BmIconCopy />)
+  },
 })
 
 export default defineComponent({
   name: 'ProText',
-  components: {
-    NText,
-    NTooltip,
-    TextClamp,
-  },
   props: textProps,
-  setup(props, { attrs }) {
-    const ellipsis = computed(() => props.ellipsis !== false)
-    const copyable = computed(() => props.copyable !== false)
-    const maxLines = computed(() => props.lineClamp)
-
-    const bmIconStyle = {
-      display: 'inline-block',
-      verticalAlign: 'inherit',
-      cursor: 'pointer',
-    }
-
+  emits: ['copy', 'copy-error'],
+  setup(props, { attrs, emit }) {
     const text = toRef(props, 'text')
-    const { text: _clipboardText, copy } = useClipboard({ legacy: true })
+    const content = computed(() => String(text.value ?? ''))
+    const lineClamp = computed(() => {
+      const lines = Number(props.lineClamp)
+      return Number.isFinite(lines) && lines > 0 ? Math.floor(lines) : 1
+    })
 
     const isCopied = ref(false)
+    const isClamped = ref(false)
+    let resetTimer: ReturnType<typeof setTimeout> | undefined
 
-    function handleCopy() {
-      if (!text.value.toString()) {
+    const { copy } = useClipboard({ legacy: true })
+
+    function scheduleReset() {
+      if (resetTimer) clearTimeout(resetTimer)
+      resetTimer = setTimeout(() => {
+        isCopied.value = false
+        resetTimer = undefined
+      }, COPY_RESET_DELAY)
+    }
+
+    async function handleCopy(event?: Event) {
+      event?.stopPropagation()
+      if (!content.value) {
         return
       }
 
-      copy(text.value.toString())
+      try {
+        await copy(content.value)
+        isCopied.value = true
+        scheduleReset()
+        emit('copy', content.value)
+      } catch (error) {
+        emit('copy-error', error)
+      }
+    }
 
-      isCopied.value = true
-      setTimeout(() => {
-        isCopied.value = false
-      }, 2500)
+    function handleCopyKeydown(event: KeyboardEvent) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        handleCopy(event)
+      }
+    }
+
+    function handleClampChange(clamped: boolean) {
+      isClamped.value = clamped
+    }
+
+    onBeforeUnmount(() => {
+      if (resetTimer) clearTimeout(resetTimer)
+    })
+
+    function renderCopy() {
+      if (!props.copyable || !content.value) {
+        return null
+      }
+
+      return (
+        <span
+          class={['pro-text__copy', { 'pro-text__copy--copied': isCopied.value }]}
+          role="button"
+          tabindex={0}
+          aria-label={isCopied.value ? props.copiedTooltip : props.copyTooltip}
+          title={isCopied.value ? props.copiedTooltip : props.copyTooltip}
+          onClick={handleCopy}
+          onKeydown={handleCopyKeydown}
+        >
+          <ProTextCopyIcon copied={isCopied.value} />
+        </span>
+      )
+    }
+
+    function renderClamp() {
+      return (
+        <TextClamp
+          text={content.value}
+          maxLines={lineClamp.value}
+          autoResize
+          {...{ 'onClamp-change': handleClampChange }}
+        >
+          {{
+            after: () => renderCopy(),
+          }}
+        </TextClamp>
+      )
     }
 
     return () => {
-      if (ellipsis.value) {
+      if (props.ellipsis) {
         return (
-          <NTooltip trigger="hover">
-            {{
-              trigger: () => (
-                <TextClamp max-lines={maxLines.value} text={props.text}>
-                  {{
-                    after: () => {
-                      return copyable.value && (
-                        <span
-                          style={{
-                            ...bmIconStyle,
-                          }}
-                          onClick={handleCopy}
-                        >
-                          <ProTextIcon copied={isCopied.value} />
-                        </span>
-                      )
-                    },
-                  }}
-                </TextClamp>
-              ),
-              default: () => (
-                <div style="max-width: 300px">
-                  <span>{props.text}</span>
-                </div>
-              ),
-            }}
-          </NTooltip>
+          <NText {...attrs} tag="div" type={props.type}>
+            <NTooltip disabled={!isClamped.value}>
+              {{
+                trigger: renderClamp,
+                default: () => <div class="pro-text__tooltip">{content.value}</div>,
+              }}
+            </NTooltip>
+          </NText>
         )
       }
-      else {
-        return (
-          <span>
-            <NText {...attrs}>
-              {props.text}
-            </NText>
-            {copyable.value && (
-              <span
-                style={{
-                  ...bmIconStyle,
-                }}
-                onClick={handleCopy}
-              >
-                <ProTextIcon copied={isCopied.value} />
-              </span>
-            )}
-          </span>
-        )
-      }
+
+      return (
+        <NText {...attrs} type={props.type}>
+          {content.value}
+          {renderCopy()}
+        </NText>
+      )
     }
   },
 })

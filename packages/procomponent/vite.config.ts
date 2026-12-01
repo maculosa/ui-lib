@@ -126,6 +126,12 @@ export default defineConfig(({ mode }) => {
       include: ['**/*.{test,spec}.ts'],
       environment: 'happy-dom',
       globals: true,
+      // vue3-text-clamp 的 main 是 UMD、resize-detector 的是 CJS，交给 Vitest 内联转换以走各自的 module 入口
+      server: {
+        deps: {
+          inline: ['vue3-text-clamp', 'resize-detector'],
+        },
+      },
     }
   }
 })
