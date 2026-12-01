@@ -108,6 +108,7 @@ declare global {
   const watchEffect: typeof import('vue').watchEffect
   const watchPostEffect: typeof import('vue').watchPostEffect
   const watchSyncEffect: typeof import('vue').watchSyncEffect
+  const watermarkProps: typeof import('./components/Watermark/src/types').watermarkProps
 }
 // for type re-export
 declare global {
@@ -148,7 +149,7 @@ declare global {
   export type { StepsFormColumn, StepsFormEmits, StepsFormExpose, StepsFormFooterScope, StepsFormProps, StepsFormStep, StepsFormStepScope } from './components/StepsForm/index'
   import('./components/StepsForm/index')
   // @ts-ignore
-  export type { WatermarkProps } from './components/Watermark/src/types'
+  export type { WatermarkGap, WatermarkProps } from './components/Watermark/src/types'
   import('./components/Watermark/src/types')
   // @ts-ignore
   export type { ProLayoutInstance } from './components/ProLayout/index'
@@ -263,5 +264,6 @@ declare module 'vue' {
     readonly watchEffect: UnwrapRef<typeof import('vue')['watchEffect']>
     readonly watchPostEffect: UnwrapRef<typeof import('vue')['watchPostEffect']>
     readonly watchSyncEffect: UnwrapRef<typeof import('vue')['watchSyncEffect']>
+    readonly watermarkProps: UnwrapRef<typeof import('./components/Watermark/src/types')['watermarkProps']>
   }
 }

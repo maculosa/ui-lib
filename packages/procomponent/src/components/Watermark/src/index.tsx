@@ -1,113 +1,122 @@
-import type { WatermarkProps } from './types'
-import type { PropType } from 'vue'
-import { defineComponent, onMounted, onUnmounted, ref, toRef, watchEffect } from 'vue'
-// import { useMutationObserver } from '@vueuse/core'
+import { defineComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useWatermarkBg } from './hooks/useWatermarkBg'
+import { watermarkProps } from './types'
 import './index.scss'
 
 export default defineComponent({
-  name: 'ProWatermark',
-  props: {
-    // ...withDefaults(defineProps<WatermarkProps>(), {
-    //   text: 'watermark',
-    //   color: '#000',
-    //   fontSize: 16,
-    //   gap: 50,
-    //   rotate: -30,
-    // }),
-    text: {
-      type: String as PropType<WatermarkProps['text']>,
-      default: 'watermark',
-    },
-    color: {
-      type: String as PropType<WatermarkProps['color']>,
-      default: '#000',
-    },
-    fontSize: {
-      type: Number as PropType<WatermarkProps['fontSize']>,
-      default: 16,
-    },
-    gap: {
-      type: Number as PropType<WatermarkProps['gap']>,
-      default: 50,
-    },
-    rotate: {
-      type: Number as PropType<WatermarkProps['rotate']>,
-      default: -30,
-    },
-    fullscreen: {
-      type: Boolean as PropType<WatermarkProps['fullscreen']>,
-      default: false,
-    },
-  },
+  name: 'Watermark',
+  props: watermarkProps,
   setup(props, { slots }) {
-    const fullscreen = toRef(props, 'fullscreen')
-    const bg = useWatermarkBg(props)
     const containerRef = ref<HTMLDivElement | null>(null)
+    const bg = useWatermarkBg(props)
 
-    let div: HTMLElement | null = null
+    let overlay: HTMLDivElement | null = null
+    let observer: MutationObserver | null = null
 
-    function resetWatermark(fullscreen: boolean = false) {
-      if (!containerRef.value)
+    function observe() {
+      if (!observer)
         return
-
-      if (div)
-        div.remove()
-
-      const { base64, size } = bg.value
-      div = document.createElement('div')
-      div.style.position = fullscreen ? 'fixed' : 'absolute'
-      div.style.backgroundImage = `url(${base64})`
-      div.style.backgroundSize = `${size}px ${size}px`
-      div.style.backgroundRepeat = 'repeat'
-      div.style.zIndex = '9999'
-      div.style.pointerEvents = 'none'
-      div.style.inset = '0'
-      if (fullscreen) {
-        div.style.top = '0'
-        div.style.left = '0'
-        div.style.right = '0'
-        div.style.bottom = '0'
-      }
-
-      containerRef.value.appendChild(div)
+      observer.disconnect()
+      if (containerRef.value)
+        observer.observe(containerRef.value, { childList: true })
+      if (overlay)
+        observer.observe(overlay, { attributes: true })
     }
 
-    const ob = new MutationObserver((entries: any[]) => {
-      for (const entry of entries) {
-        // 处理删除
-        for (const node of entry.removedNodes) {
-          if (node === div)
-            resetWatermark(fullscreen.value)
-        }
-        // 处理修改
-        if (entry.target === div)
-          resetWatermark(fullscreen.value)
+    function createOverlay() {
+      const host = containerRef.value
+      if (!host)
+        return
+      const div = document.createElement('div')
+      div.className = 'watermark-overlay'
+      div.setAttribute('aria-hidden', 'true')
+      host.appendChild(div)
+      overlay = div
+    }
+
+    function applyOverlay() {
+      const host = containerRef.value
+      if (!host)
+        return
+
+      const { base64, width, height } = bg.value
+      if (!base64) {
+        overlay?.remove()
+        overlay = null
+        observe()
+        return
       }
-    })
+
+      if (!overlay)
+        createOverlay()
+      if (!overlay)
+        return
+
+      // 断开监听后再写入样式，避免自身修改触发防篡改重建
+      observer?.disconnect()
+      overlay.style.position = props.fullscreen ? 'fixed' : 'absolute'
+      overlay.style.top = '0'
+      overlay.style.left = '0'
+      overlay.style.right = '0'
+      overlay.style.bottom = '0'
+      overlay.style.zIndex = String(props.zIndex)
+      overlay.style.pointerEvents = 'none'
+      overlay.style.backgroundRepeat = 'repeat'
+      overlay.style.backgroundImage = `url(${base64})`
+      overlay.style.backgroundSize = `${width}px ${height}px`
+      observe()
+    }
+
+    function handleMutations(mutations: MutationRecord[]) {
+      for (const mutation of mutations) {
+        // 覆盖层被外部移除：重建
+        if (mutation.type === 'childList') {
+          if (!overlay || !containerRef.value?.contains(overlay)) {
+            overlay = null
+            applyOverlay()
+            return
+          }
+        }
+        // 覆盖层样式被外部篡改：重写
+        if (mutation.type === 'attributes' && mutation.target === overlay) {
+          applyOverlay()
+          return
+        }
+      }
+    }
+
+    watch(
+      () => [
+        props.text,
+        props.color,
+        props.fontSize,
+        props.fontWeight,
+        props.fontFamily,
+        props.rotate,
+        props.gap,
+        props.fullscreen,
+        props.zIndex,
+      ],
+      () => applyOverlay(),
+      { deep: true },
+    )
 
     onMounted(() => {
-      resetWatermark(fullscreen.value)
-      if (!containerRef.value)
-        return
-      ob.observe(containerRef.value, {
-        attributes: true,
-        childList: true,
-        subtree: true,
-      })
+      observer = new MutationObserver(handleMutations)
+      applyOverlay()
+      observe()
     })
 
-    watchEffect(() => {
-      resetWatermark(fullscreen.value)
-    })
-
-    onUnmounted(() => {
-      ob.disconnect()
+    onBeforeUnmount(() => {
+      observer?.disconnect()
+      observer = null
+      overlay?.remove()
+      overlay = null
     })
 
     return () => (
       <div ref={containerRef} class="watermark-container">
-        { slots.default?.()}
+        { slots.default?.() }
       </div>
     )
   },

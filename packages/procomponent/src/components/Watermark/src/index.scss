@@ -2,3 +2,8 @@
   position: relative;
   width: 100%;
 }
+
+.watermark-overlay {
+  pointer-events: none;
+  user-select: none;
+}
