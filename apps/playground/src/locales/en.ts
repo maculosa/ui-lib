@@ -33,7 +33,6 @@ export default {
     proTree: 'ProTree',
     proText: 'ProText',
     proList: 'ProList',
-    textClamp: 'TextClamp',
     watermark: 'Watermark',
     naiveProvider: 'NaiveProvider',
     tour: 'Tour',

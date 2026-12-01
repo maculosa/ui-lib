@@ -29,7 +29,7 @@ const stats = computed(() => [
 const marqueeItems = [
   'ProTable', 'ProForm', 'ProLayout', 'ProDescriptions', 'ProText', 'ProList',
   'Watermark', 'Tour', 'ModalForm', 'DrawerForm', 'QueryFilter', 'LiteFilter',
-  'LoginForm', 'ProTabs', 'TextClamp', 'Chart', 'Pie', 'Pie3D', 'CircleBar',
+  'LoginForm', 'ProTabs', 'Chart', 'Pie', 'Pie3D', 'CircleBar',
   'CubeBar', 'Login Blocks',
 ]
 

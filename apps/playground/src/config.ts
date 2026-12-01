@@ -74,7 +74,6 @@ const proRaw: RawItem[] = [
       { key: 'sidebar.proTree', url: '/procomponent/ProTree', mirrored: true },
       { key: 'sidebar.proText', url: '/procomponent/ProText', mirrored: true },
       { key: 'sidebar.proList', url: '/procomponent/ProList', mirrored: true },
-      { key: 'sidebar.textClamp', planned: true },
     ],
   },
   {

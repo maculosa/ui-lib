@@ -33,7 +33,6 @@ export default {
     proTree: 'ProTree 树形控件',
     proText: 'ProText 文本',
     proList: 'ProList 列表',
-    textClamp: 'TextClamp 文本截断',
     watermark: 'Watermark 水印',
     naiveProvider: 'NaiveProvider 全局配置',
     tour: 'Tour 漫游引导',

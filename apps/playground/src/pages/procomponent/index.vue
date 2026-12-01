@@ -124,12 +124,6 @@ const catalog: CatalogItem[] = [
     tags: ['List'],
   },
   {
-    name: 'TextClamp',
-    descKey: 'textClamp',
-    category: 'display',
-    tags: ['Text'],
-  },
-  {
     name: 'LinkDiagram',
     descKey: 'linkDiagram',
     category: 'display',
