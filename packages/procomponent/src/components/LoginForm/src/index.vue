@@ -25,31 +25,31 @@ const handleSubmit = (data: Record<string, any>) => {
 
 <template>
   <div v-if="type === 'column'" :class="cn(
-      'grid min-h-svh lg:grid-cols-2'
+      'bm:grid bm:min-h-svh bm:lg:grid-cols-2'
     )">
     <div :class="cn(
-      'flex flex-col gap-4 p-6 md:p-10',
-      'bg-cover',
+      'bm:flex bm:flex-col bm:gap-4 bm:p-6 bm:md:p-10',
+      'bm:bg-cover',
       {
-        'lg:order-2': imageReverse
+        'bm:lg:order-2': imageReverse
       }
     )">
-      <div v-if="slots.logo" class="absolute top-4 left-4 z-10">
+      <div v-if="slots.logo" class="bm:absolute bm:top-4 bm:left-4 bm:z-10">
         <slot name="logo"></slot>
       </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="w-full max-w-xs">
+      <div class="bm:flex bm:flex-1 bm:items-center bm:justify-center">
+        <div class="bm:w-full bm:max-w-xs">
           <slot v-if="slots.default"></slot>
           <LoginCard v-else :title="title" :description="description" shadow rounded>
-            <ProForm :schema :on-submit="handleSubmit" mode="login" />
+            <ProForm :columns="schema" mode="login" @submit="handleSubmit" />
             <SignUpLink v-if="signUpUrl" :url="signUpUrl" />
           </LoginCard>
         </div>
       </div>
     </div>
-    <div :class="cn('relative bg-gray-200 hidden lg:block!',
+    <div :class="cn('bm:relative bm:bg-gray-200 bm:hidden bm:lg:block!',
       {
-        'lg:order-1': imageReverse
+        'bm:lg:order-1': imageReverse
       }
     )">
       <LoginImage :src="bgImageUrl || ''" />
@@ -57,28 +57,28 @@ const handleSubmit = (data: Record<string, any>) => {
   </div>
 
   <div v-else :class="cn(
-    'relative flex min-h-svh flex-col items-center justify-center p-6 md:p-10',
-    'bg-cover',
+    'bm:relative bm:flex bm:min-h-svh bm:flex-col bm:items-center bm:justify-center bm:p-6 bm:md:p-10',
+    'bm:bg-cover',
     cls
   )" :style="bgImageUrl && {
     backgroundImage: `url(${bgImageUrl})`,
   }">
-    <div v-if="slots.logo" class="absolute top-4 left-4 z-10">
+    <div v-if="slots.logo" class="bm:absolute bm:top-4 bm:left-4 bm:z-10">
       <slot name="logo"></slot>
     </div>
 
-    <div v-if="type === 'card'" class="absolute top-0 w-full h-full z-0 bg-gray-50/60 dark:bg-gray-900/60 backdrop-blur-[4px]"></div>
+    <div v-if="type === 'card'" class="bm:absolute bm:top-0 bm:w-full bm:h-full bm:z-0 bm:bg-gray-50/60 bm:dark:bg-gray-900/60 bm:backdrop-blur-[4px]"></div>
 
-    <div v-if="type === 'card'" class="w-full max-w-sm md:max-w-3xl flex justify-center items-center">
-      <div class="flex flex-col gap-6">
+    <div v-if="type === 'card'" class="bm:w-full bm:max-w-sm bm:md:max-w-3xl bm:flex bm:justify-center bm:items-center">
+      <div class="bm:flex bm:flex-col bm:gap-6">
         <div
-          class="grid p-0 md:grid-cols-2 rounded-md overflow-hidden bg-zinc-50/60 dark:bg-zinc-800/60 backdrop-blur-md">
+          class="bm:grid bm:p-0 bm:md:grid-cols-2 bm:rounded-md bm:overflow-hidden bm:bg-zinc-50/60 bm:dark:bg-zinc-800/60 bm:backdrop-blur-md">
           <slot v-if="slots.default"></slot>
-          <LoginCard v-else class="bg-transparent" :title="title" :description="description">
-            <ProForm :schema mode="login" :onSubmit="handleSubmit" />
+          <LoginCard v-else class="bm:bg-transparent" :title="title" :description="description">
+            <ProForm :columns="schema" mode="login" @submit="handleSubmit" />
             <SignUpLink v-if="signUpUrl" :url="signUpUrl" />
           </LoginCard>
-          <div class="relative hidden bg-muted md:block!">
+          <div class="bm:relative bm:hidden bm:bg-gray-100 bm:dark:bg-zinc-800 bm:md:block!">
             <LoginImage :src="bgImageUrl || ''" />
           </div>
         </div>
@@ -88,20 +88,20 @@ const handleSubmit = (data: Record<string, any>) => {
     <template v-else>
       <slot v-if="slots.default"></slot>
       <LoginCard v-else :title="title" :description="description" shadow rounded>
-        <ProForm :schema :on-submit="handleSubmit" mode="login" />
+        <ProForm :columns="schema" mode="login" @submit="handleSubmit" />
         <SignUpLink v-if="signUpUrl" :url="signUpUrl" />
       </LoginCard>
     </template>
   </div>
 
   <!-- <div v-else="type === 'simple'" :class="cn(
-    'relative flex h-screen w-full items-center justify-center',
-    'bg-gradient-to-br from-zinc-800 from-[35%] to-white bg-cover',
+    'bm:relative bm:flex bm:h-screen bm:w-full bm:items-center bm:justify-center',
+    'bm:bg-gradient-to-br bm:from-zinc-800 bm:from-[35%] bm:to-white bm:bg-cover',
     cls
   )" :style="bgImageUrl && {
     backgroundImage: `url(${bgImageUrl})`,
   }">
-    <div v-if="slots.logo" class="absolute z-10 top-4 left-4">
+    <div v-if="slots.logo" class="bm:absolute bm:z-10 bm:top-4 bm:left-4">
       <slot name="logo"></slot>
     </div>
 
