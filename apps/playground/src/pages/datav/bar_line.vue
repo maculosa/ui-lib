@@ -18,20 +18,20 @@ import {
 interface DataItem {
   name: string
   value: number
-  phone: number
+  visits: number
 }
 
 const data = ref<DataItem[]>([])
 const loading = ref<boolean>(false)
 
 const originData = [
-  { name: 'Mon', value: 1548, phone: 234 },
-  { name: 'Tue', value: 2125, phone: 345 },
-  { name: 'Wed', value: 1520, phone: 124 },
-  { name: 'Thu', value: 3498, phone: 123 },
-  { name: 'Fri', value: 3200, phone: 123 },
-  { name: 'Sat', value: 3181, phone: 123 },
-  { name: 'Sun', value: 2789, phone: 123 },
+  { name: 'Mon', value: 1548, visits: 234 },
+  { name: 'Tue', value: 2125, visits: 345 },
+  { name: 'Wed', value: 1520, visits: 124 },
+  { name: 'Thu', value: 3498, visits: 123 },
+  { name: 'Fri', value: 3200, visits: 123 },
+  { name: 'Sat', value: 3181, visits: 123 },
+  { name: 'Sun', value: 2789, visits: 123 },
 ].sort((a, b) => a.value - b.value)
 
 function fetchData(): Promise<DataItem[]> {
@@ -171,7 +171,7 @@ const formData = ref<FormType>({
           <div class="chart-paper">
             <Chart
               :title="{ text: formData.title }"
-              :legend="{ mapData: { value: t('datav.seriesSales'), phone: t('datav.seriesVisits') } }"
+              :legend="{ top: 8, right: 12 }"
               triggerType="axis"
               :barWidth="formData.barWidth"
               :xAxis="{ type: formData.vertical && formData.type === 'bar' ? 'value' : 'category' }"
@@ -179,10 +179,12 @@ const formData = ref<FormType>({
               :seriesType="[
                 {
                   type: formData.type,
+                  name: t('datav.seriesSales'),
                   color: formData.isGradient ? formData.colors[0] : formData.color[0],
                 },
                 {
                   type: formData.type,
+                  name: t('datav.seriesVisits'),
                   color: formData.isGradient ? formData.colors[1] : formData.color[1],
                 },
               ]"

@@ -1,30 +1,31 @@
 <route lang="yaml">
 meta:
   layout: default
+  hideToc: true
 </route>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Chart } from '@banmao/datav'
 import { NColorPicker, NInput, NSlider, useMessage } from 'naive-ui'
-import { t } from '@/locales'
+import { locale, t } from '@/locales'
 
 interface DataItem {
   name: string
   value: number
-  phone: number
+  visits: number
 }
 
 const message = useMessage()
 
 const seedData: DataItem[] = [
-  { name: 'Mon', value: 1548, phone: 234 },
-  { name: 'Tue', value: 2125, phone: 345 },
-  { name: 'Wed', value: 1520, phone: 124 },
-  { name: 'Thu', value: 3498, phone: 423 },
-  { name: 'Fri', value: 3200, phone: 389 },
-  { name: 'Sat', value: 3181, phone: 460 },
-  { name: 'Sun', value: 2789, phone: 310 },
+  { name: 'Mon', value: 1548, visits: 234 },
+  { name: 'Tue', value: 2125, visits: 345 },
+  { name: 'Wed', value: 1520, visits: 124 },
+  { name: 'Thu', value: 3498, visits: 423 },
+  { name: 'Fri', value: 3200, visits: 389 },
+  { name: 'Sat', value: 3181, visits: 460 },
+  { name: 'Sun', value: 2789, visits: 310 },
 ]
 
 function initialState() {
@@ -47,16 +48,33 @@ function initialState() {
 const state = ref(initialState())
 const data = ref<DataItem[]>(seedData.map(item => ({ ...item })))
 const stageRef = ref<HTMLElement | null>(null)
+const titleEdited = ref(false)
+
+const titleModel = computed({
+  get: () => state.value.title,
+  set: (value: string | null) => {
+    state.value.title = value ?? ''
+    titleEdited.value = true
+  },
+})
+
+watch(locale, () => {
+  if (!titleEdited.value) {
+    state.value.title = t('datav.defaultChartTitle')
+  }
+})
 
 const seriesType = computed(() => [
   {
     type: state.value.type,
+    name: t('datav.seriesSales'),
     color: state.value.gradient
       ? [state.value.gradA1, state.value.gradA2]
       : state.value.solidA,
   },
   {
     type: state.value.type,
+    name: t('datav.seriesVisits'),
     color: state.value.gradient
       ? [state.value.gradB1, state.value.gradB2]
       : state.value.solidB,
@@ -70,7 +88,6 @@ const yAxis = computed(() => ({ type: verticalActive.value ? 'category' : 'value
 
 const legend = computed(() => ({
   show: state.value.legend,
-  mapData: { value: t('datav.seriesSales'), phone: t('datav.seriesVisits') },
   top: 8,
   right: 12,
 }))
@@ -85,6 +102,7 @@ const chartTitle = computed(() => ({
 function reset() {
   state.value = initialState()
   data.value = seedData.map(item => ({ ...item }))
+  titleEdited.value = false
   message.success(t('datav.resetSuccess'))
 }
 
@@ -92,7 +110,7 @@ function randomize() {
   data.value = data.value.map(item => ({
     ...item,
     value: Math.round(800 + Math.random() * 3200),
-    phone: Math.round(100 + Math.random() * 500),
+    visits: Math.round(100 + Math.random() * 500),
   }))
 }
 
@@ -145,7 +163,7 @@ const gallery = computed(() => [
 
         <div class="panel-field">
           <label class="panel-label" for="chart-title">{{ t('datav.chartTitleLabel') }}</label>
-          <NInput id="chart-title" v-model:value="state.title" size="small" :placeholder="t('datav.titlePlaceholder')" />
+          <NInput id="chart-title" v-model:value="titleModel" size="small" :placeholder="t('datav.titlePlaceholder')" />
         </div>
 
         <div class="panel-field">
@@ -166,7 +184,7 @@ const gallery = computed(() => [
         </div>
 
         <div v-if="state.type === 'bar'" class="panel-field panel-row">
-          <span class="panel-label">{{ t('datav.verticalLabel') }}</span>
+          <span class="panel-label">{{ t('datav.horizontalLabel') }}</span>
           <button
             type="button"
             class="toggle"
@@ -327,13 +345,14 @@ const gallery = computed(() => [
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* --- 控制台 --- */
 .panel {
   position: sticky;
   top: calc(var(--layout-header-height) + 24px);
+  align-self: start;
   padding: 22px 20px;
   border: 1px solid var(--color-divider);
   border-radius: 14px;
@@ -497,6 +516,8 @@ const gallery = computed(() => [
 
 /* --- 舞台 --- */
 .stage {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 .stage-bar {
@@ -511,7 +532,8 @@ const gallery = computed(() => [
   color: var(--color-primary);
 }
 .chart-paper {
-  height: 460px;
+  flex: 1;
+  min-height: 460px;
   padding: 10px;
   border: 1px solid #dfdacc;
   border-radius: 14px;
@@ -588,7 +610,8 @@ const gallery = computed(() => [
 }
 @media (max-width: 640px) {
   .chart-paper {
-    height: 340px;
+    min-height: 340px;
+    flex: none;
   }
   .more-grid {
     grid-template-columns: 1fr;

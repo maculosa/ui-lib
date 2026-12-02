@@ -68,13 +68,13 @@ const previewPagination = {
 }
 
 const chartData = [
-  { name: 'Mon', value: 1548, phone: 234 },
-  { name: 'Tue', value: 2125, phone: 345 },
-  { name: 'Wed', value: 1520, phone: 124 },
-  { name: 'Thu', value: 3498, phone: 423 },
-  { name: 'Fri', value: 3200, phone: 389 },
-  { name: 'Sat', value: 3181, phone: 460 },
-  { name: 'Sun', value: 2789, phone: 310 },
+  { name: 'Mon', value: 1548, visits: 234 },
+  { name: 'Tue', value: 2125, visits: 345 },
+  { name: 'Wed', value: 1520, visits: 124 },
+  { name: 'Thu', value: 3498, visits: 423 },
+  { name: 'Fri', value: 3200, visits: 389 },
+  { name: 'Sat', value: 3181, visits: 460 },
+  { name: 'Sun', value: 2789, visits: 310 },
 ]
 
 const chartTitle = computed(() => ({
@@ -85,7 +85,6 @@ const chartTitle = computed(() => ({
 }))
 
 const chartLegend = computed(() => ({
-  mapData: { value: t('home.chartSales'), phone: t('home.chartVisits') },
   top: 8,
   right: 12,
 }))
@@ -303,8 +302,8 @@ onBeforeUnmount(() => {
                 :x-axis="{ type: 'category' }"
                 :y-axis="{ type: 'value' }"
                 :series-type="[
-                  { type: 'bar', color: ['#f04e23', '#e8a013'] },
-                  { type: 'line', color: '#2f6bff' },
+                  { type: 'bar', name: t('home.chartSales'), color: ['#f04e23', '#e8a013'] },
+                  { type: 'line', name: t('home.chartVisits'), color: '#2f6bff' },
                 ]"
                 :data="chartData"
               />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Layout from '@/components/layout/layout/index.vue'
 import Header from './header/index.vue'
@@ -9,6 +9,7 @@ import { t } from '@/locales'
 
 const route = useRoute()
 const sidebarOpen = ref(false)
+const hideToc = computed(() => route.meta.hideToc === true)
 
 watch(
   () => route.path,
@@ -36,14 +37,14 @@ watch(
         <div v-if="sidebarOpen" class="doc-overlay" @click="sidebarOpen = false" />
       </Transition>
 
-      <div class="doc-grid">
+      <div class="doc-grid" :class="{ 'is-toc-hidden': hideToc }">
         <Sidebar :open="sidebarOpen" @close="sidebarOpen = false" />
 
         <main class="doc-main medium-content">
           <router-view />
         </main>
 
-        <aside class="doc-toc">
+        <aside v-if="!hideToc" class="doc-toc">
           <TOC />
         </aside>
       </div>
@@ -64,6 +65,10 @@ watch(
   gap: 44px;
   padding: 36px 28px 96px;
   align-items: start;
+}
+
+.doc-grid.is-toc-hidden {
+  grid-template-columns: 264px minmax(0, 1fr);
 }
 
 .doc-main {
@@ -104,6 +109,9 @@ watch(
     grid-template-columns: 252px minmax(0, 1fr);
     gap: 36px;
   }
+  .doc-grid.is-toc-hidden {
+    grid-template-columns: 252px minmax(0, 1fr);
+  }
   .doc-toc {
     display: none;
   }
@@ -113,6 +121,9 @@ watch(
   .doc-grid {
     grid-template-columns: minmax(0, 1fr);
     padding: 20px 20px 72px;
+  }
+  .doc-grid.is-toc-hidden {
+    grid-template-columns: minmax(0, 1fr);
   }
   .doc-mobile-bar {
     display: block;
