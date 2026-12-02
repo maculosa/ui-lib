@@ -14,6 +14,8 @@ export function useList<
     callback,
     immediate = true,
     code = 200,
+    requestAdapter,
+    responseAdapter,
     pagination: paginationCfg = {
       displayOrder: ['pages', 'size-picker', 'quick-jumper'],
       pageSizes: [10, 20, 50, 100],
@@ -50,16 +52,29 @@ export function useList<
   ) => {
     loading.value = true
     try {
-      const { status, data } = await listRequestFn({
+      const params = {
         pageNum: page,
         pageSize: pagination.value.pageSize,
         ...searchParams.value,
         ...filterParams,
-      })
+      }
+      const response = await listRequestFn(requestAdapter ? requestAdapter(params) : params)
 
-      const { list, pageNum, total, pageSize }
-                = (callback && callback(data)) || data
-      if (status === code && Array.isArray(list)) {
+      const { status, data } = responseAdapter
+        ? responseAdapter(response)
+        : {
+            status: response?.status,
+            data: response != null && typeof response === 'object' && response.data !== undefined
+              ? response.data
+              : response,
+          }
+
+      const payload = (callback && callback(data)) || data
+      const list = payload?.list
+      const pageNum = payload?.pageNum ?? page
+      const total = payload?.total ?? (Array.isArray(list) ? list.length : 0)
+      const pageSize = payload?.pageSize ?? pagination.value.pageSize
+      if ((status == null || status === code) && Array.isArray(list)) {
         dataSource.value = list
         pagination.value = {
           ...pagination.value,
@@ -72,7 +87,6 @@ export function useList<
         dataSource.value = []
         pagination.value = {
           ...pagination.value,
-          pageSize: 10,
           itemCount: 0,
           page: 1,
         }
@@ -88,7 +102,14 @@ export function useList<
     }
   }
 
-  const message = useMessage()
+  let message: ReturnType<typeof useMessage> | undefined
+  try {
+    message = useMessage()
+  }
+  catch {
+    // 没有 NMessageProvider 时仍允许使用其余能力
+    message = undefined
+  }
   /**
    * 导出文件
    */

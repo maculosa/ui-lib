@@ -27,7 +27,7 @@ export default defineConfig({
       fileName: (format) => format === 'es' ? `index.js` : `index.cjs`
     },
     rollupOptions: {
-      external: ['vue', 'echarts'],
+      external: ['vue', 'echarts', 'naive-ui', 'dayjs', '@vueuse/core'],
       output: {
         globals: {
           vue: 'Vue',
