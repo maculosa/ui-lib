@@ -42,7 +42,7 @@ export default defineComponent({
               <NButton size="small" quaternary>
 
                 {{
-                  icon: () => <BmIconColumnHeight class="text-18px" />
+                  icon: () => <BmIconColumnHeight class="bm:text-[18px]" />
                 }}
               </NButton>
             ),

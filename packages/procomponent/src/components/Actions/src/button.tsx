@@ -18,7 +18,7 @@ export default defineComponent({
                 block={props.block}
                 style={props.menuItem ? { justifyContent: 'flex-start' } : undefined}
                 renderIcon={props.icon
-                    ? () => <Icon icon={props.icon} class="text-[16px]" />
+                    ? () => <Icon icon={props.icon} class="bm:text-[16px]" />
                     : undefined}
                 onClick={(event: MouseEvent) => emit('click', event)}
             >

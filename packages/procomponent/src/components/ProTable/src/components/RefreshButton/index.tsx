@@ -26,7 +26,7 @@ export default defineComponent({
           trigger: () => (
             <NButton size="small" quaternary onClick={handleClick}>
               <BmIconRefresh
-                class={['mr-4px lt-sm:mr-0 text-16px', { 'animate-spin': props.loading }]}
+                class={['bm:mr-[4px] bm:max-sm:mr-0 bm:text-[16px]', { 'bm:animate-spin': props.loading }]}
               />
             </NButton>
           ),

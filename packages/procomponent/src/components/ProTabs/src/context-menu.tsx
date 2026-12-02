@@ -121,7 +121,7 @@ export default defineComponent({
                     role="menu"
                     tabindex={-1}
                     style={{ left: `${position.value.left}px`, top: `${position.value.top}px` }}
-                    class="fixed z-[1000] min-w-[168px] rounded-[4px] border border-[var(--color-divider,#dfdacc)] bg-[var(--color-surface,#faf8f3)] py-1 shadow-lg outline-none"
+                    class="bm:fixed bm:z-[1000] bm:min-w-[168px] bm:rounded-[4px] bm:border bm:border-[var(--color-divider,#dfdacc)] bm:bg-[var(--color-surface,#faf8f3)] bm:py-1 bm:shadow-lg bm:outline-none"
                     onKeydown={onKeydown}
                     onContextmenu={(event: MouseEvent) => event.preventDefault()}
                 >
@@ -132,7 +132,7 @@ export default defineComponent({
                             role="menuitem"
                             disabled={item.disabled}
                             tabindex={activeIndex.value === index ? 0 : -1}
-                            class="flex w-full cursor-pointer items-center px-3 py-1.5 text-left text-sm text-[var(--color-foreground,#1c1a15)] outline-none hover:bg-[var(--color-hover,rgba(240,78,35,0.05))] focus-visible:bg-[var(--color-hover,rgba(240,78,35,0.05))] disabled:cursor-not-allowed disabled:opacity-40"
+                            class="bm:flex bm:w-full bm:cursor-pointer bm:items-center bm:px-3 bm:py-1.5 bm:text-left bm:text-sm bm:text-[var(--color-foreground,#1c1a15)] bm:outline-none bm:hover:bg-[var(--color-hover,rgba(240,78,35,0.05))] bm:focus-visible:bg-[var(--color-hover,rgba(240,78,35,0.05))] bm:disabled:cursor-not-allowed bm:disabled:opacity-40"
                             onClick={() => emit('select', item.command)}
                             onMouseenter={() => { if (!item.disabled) activeIndex.value = index }}
                         >

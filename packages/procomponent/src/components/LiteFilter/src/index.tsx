@@ -367,7 +367,7 @@ export default defineComponent({
 
     function renderLabel(column: LiteFilterColumn) {
       return (
-        <div class="flex gap-2 items-center">
+        <div class="bm:flex bm:gap-2 bm:items-center">
           <span>{column.title}</span>
           <NTooltip trigger="hover">
             {{
@@ -415,7 +415,7 @@ export default defineComponent({
             </div>
           </NForm>
           {props.showResetButton && (
-            <div class="mt-4 flex justify-end gap-2">
+            <div class="bm:mt-4 bm:flex bm:justify-end bm:gap-2">
               <NButton size={controlSize.value as any} disabled={isLoading.value} onClick={resetAdvancedFields}>
                 {props.resetText}
               </NButton>

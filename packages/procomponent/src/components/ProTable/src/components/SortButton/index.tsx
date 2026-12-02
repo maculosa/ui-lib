@@ -130,7 +130,7 @@ export default defineComponent({
           </span>
           {active && (
             <BmIconCheck
-              class="text-14px"
+              class="bm:text-[14px]"
               style={{ flexShrink: 0, marginLeft: '8px', color: themeVars.value.primaryColor }}
             />
           )}
@@ -152,7 +152,7 @@ export default defineComponent({
               {{
                 trigger: () => (
                   <NButton size="small" quaternary type={props.value ? 'primary' : undefined}>
-                    <BmIconSort class="text-16px" />
+                    <BmIconSort class="bm:text-[16px]" />
                   </NButton>
                 ),
                 default: () => tooltip.value,

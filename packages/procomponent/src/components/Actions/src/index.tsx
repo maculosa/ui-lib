@@ -238,19 +238,19 @@ export default defineComponent({
             <div
                 ref={rootRef}
                 class={[
-                    'relative flex gap-0.5 items-center',
+                    'bm:relative bm:flex bm:gap-0.5 bm:items-center',
                     {
-                        'justify-start': props.align === 'left',
-                        'justify-center': props.align === 'center',
-                        'justify-end': props.align === 'right',
+                        'bm:justify-start': props.align === 'left',
+                        'bm:justify-center': props.align === 'center',
+                        'bm:justify-end': props.align === 'right',
                     }
                 ]}
             >
                 {shouldMeasure.value && (
-                    <div class="absolute left-0 top-0 w-0 h-0 overflow-hidden" aria-hidden="true">
+                    <div class="bm:absolute bm:left-0 bm:top-0 bm:w-0 bm:h-0 bm:overflow-hidden" aria-hidden="true">
                         <div
                             ref={measureRef}
-                            class="flex w-max gap-0.5 items-center invisible pointer-events-none"
+                            class="bm:flex bm:w-max bm:gap-0.5 bm:items-center bm:invisible bm:pointer-events-none"
                         >
                             {allowedItems.value.map(item => (
                                 <ActionButton
@@ -259,7 +259,7 @@ export default defineComponent({
                                     size={props.size}
                                     disabled={item.disabled}
                                     icon={item.icon}
-                                    class="shrink-0 whitespace-nowrap"
+                                    class="bm:shrink-0 bm:whitespace-nowrap"
                                 >
                                     {item.label}
                                 </ActionButton>
@@ -268,11 +268,11 @@ export default defineComponent({
                                 size={props.size}
                                 ghost
                                 focusable={false}
-                                class="shrink-0"
+                                class="bm:shrink-0"
                             >
                                 {props.moreIcon
-                                    ? <Icon icon={props.moreIcon} class="text-[16px]" />
-                                    : <BmIconMoreHorizontal class="text-[16px]" />}
+                                    ? <Icon icon={props.moreIcon} class="bm:text-[16px]" />
+                                    : <BmIconMoreHorizontal class="bm:text-[16px]" />}
                             </NButton>
                         </div>
                     </div>
@@ -285,7 +285,7 @@ export default defineComponent({
                         size={props.size}
                         disabled={item.disabled}
                         icon={item.icon}
-                        class="shrink-0 whitespace-nowrap"
+                        class="bm:shrink-0 bm:whitespace-nowrap"
                         onClick={(event: MouseEvent) => handleItemClick(item, event)}
                     >
                         {item.label}
@@ -305,14 +305,14 @@ export default defineComponent({
                                     ref={moreTriggerRef}
                                     size={props.size}
                                     ghost
-                                    class="shrink-0"
+                                    class="bm:shrink-0"
                                     aria-label={props.moreLabel}
                                     aria-haspopup="menu"
                                     aria-expanded={popoverShow.value}
                                 >
                                     {props.moreIcon
-                                        ? <Icon icon={props.moreIcon} class="text-[16px]" />
-                                        : <BmIconMoreHorizontal class="text-[16px]" />}
+                                        ? <Icon icon={props.moreIcon} class="bm:text-[16px]" />
+                                        : <BmIconMoreHorizontal class="bm:text-[16px]" />}
                                 </NButton>
                             ),
                             default: () => slots.overflow
@@ -325,7 +325,7 @@ export default defineComponent({
                                         ref={panelRef}
                                         role="menu"
                                         aria-label={props.moreLabel}
-                                        class="flex min-w-[120px] flex-col gap-0.5"
+                                        class="bm:flex bm:min-w-[120px] bm:flex-col bm:gap-0.5"
                                         onKeydown={handleMenuKeydown}
                                     >
                                         {overflowItems.value.map(item => (
@@ -337,7 +337,7 @@ export default defineComponent({
                                                 icon={item.icon}
                                                 menuItem
                                                 block
-                                                class="whitespace-nowrap"
+                                                class="bm:whitespace-nowrap"
                                                 onClick={(event: MouseEvent) => handleOverflowClick(item, event)}
                                             >
                                                 {item.label}

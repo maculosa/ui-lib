@@ -282,11 +282,11 @@ export default defineComponent({
     const renderTitle = () => {
       if (props.titleRender) return props.titleRender(props.title);
       if (!props.title) return null;
-      return <div class="text-lg font-bold">{props.title}</div>;
+      return <div class="bm:text-lg bm:font-bold">{props.title}</div>;
     }
 
     const renderHorizontalMenu = () => (
-      <div ref={headerMenuContainerRef} class="flex-1 min-w-0 mx-4 flex items-center">
+      <div ref={headerMenuContainerRef} class="bm:flex-1 bm:min-w-0 bm:mx-4 bm:flex bm:items-center">
         {menuLoading.value
           ? <NSpin size="small" />
           : <NMenu
@@ -311,7 +311,7 @@ export default defineComponent({
     ) => (
       <NScrollbar>
         {menuLoading.value
-          ? <div class="flex justify-center py-6"><NSpin size="small" /></div>
+          ? <div class="bm:flex bm:justify-center bm:py-6"><NSpin size="small" /></div>
           : <NMenu
             ref={menuRef}
             collapsed={collapsed}
@@ -340,25 +340,25 @@ export default defineComponent({
     });
 
     return () => (
-      <div ref={rootRef} class={cn('w-full flex flex-col', props.class)} style={props.style}>
+      <div ref={rootRef} class={cn('bm:w-full bm:flex bm:flex-col', props.class)} style={props.style}>
         <header class={cn(
-          'p-4 h-16 flex items-center text-white bg-zinc-800 shadow-[0_2px_4px_rgba(0,0,0,0.1)]',
+          'bm:p-4 bm:h-16 bm:flex bm:items-center bm:text-white bm:bg-zinc-800 bm:shadow-[0_2px_4px_rgba(0,0,0,0.1)]',
           props.headerClass
         )}>
           {isMobile.value && (
             <NButton
               quaternary
               size="small"
-              class="mr-2"
+              class="bm:mr-2"
               style={{ color: 'inherit' }}
               onClick={openDrawer}
             >
               {{
-                icon: () => <Icon icon="hugeicons:menu-01" class="cursor-pointer" />
+                icon: () => <Icon icon="hugeicons:menu-01" class="bm:cursor-pointer" />
               }}
             </NButton>
           )}
-          {props.logo && <img src={props.logo} alt="" class="h-8 w-auto mr-2 object-contain" />}
+          {props.logo && <img src={props.logo} alt="" class="bm:h-8 bm:w-auto bm:mr-2 bm:object-contain" />}
           {renderTitle()}
           {!isMobile.value && props.layout !== 'side' && renderHorizontalMenu()}
           {slots['header-extra']?.()}
@@ -366,52 +366,52 @@ export default defineComponent({
             <NButton
               quaternary
               size="small"
-              class="ml-2"
+              class="bm:ml-2"
               style={{ color: 'inherit' }}
               onClick={toggleCollapsed}
             >
               {{
-                icon: () => <Icon icon="hugeicons:sidebar-left-01" class="cursor-pointer" />
+                icon: () => <Icon icon="hugeicons:sidebar-left-01" class="bm:cursor-pointer" />
               }}
             </NButton>
           )}
         </header>
-        <main class="flex flex-1 min-h-0 overflow-hidden">
+        <main class="bm:flex bm:flex-1 bm:min-h-0 bm:overflow-hidden">
           {!isMobile.value && (props.layout === 'side' || (props.layout === 'mix' && sideMenus.value.length > 0)) && (
             <aside
               ref={sideMenuContainerRef}
               class={cn(
-                'bg-zinc-800 text-white transition-all duration-300 ease-in-out flex flex-col gap-2 min-h-0 overflow-hidden',
+                'bm:bg-zinc-800 bm:text-white bm:transition-all bm:duration-300 bm:ease-in-out bm:flex bm:flex-col bm:gap-2 bm:min-h-0 bm:overflow-hidden',
                 props.siderClass
               )}
               style={{ width: `${currentCollapsed.value ? collapsedWidth.value : props.siderWidth}px` }}
             >
               {renderMenu(sideMenus.value, handleMenuSelect, sideMenuRef, currentCollapsed.value)}
               {hasTrigger.value && props.collapsedTriggerPosition === 'bottom' && (
-                <div class="mt-auto! p-4">
+                <div class="bm:mt-auto! bm:p-4">
                   <NButton
                     quaternary
                     style={{ color: 'inherit' }}
                     onClick={toggleCollapsed}
                   >
                     {{
-                      icon: () => <Icon icon="hugeicons:sidebar-right-01" class="cursor-pointer" />
+                      icon: () => <Icon icon="hugeicons:sidebar-right-01" class="bm:cursor-pointer" />
                     }}
                   </NButton>
                 </div>
               )}
             </aside>
           )}
-          <section class={cn('flex-1 p-4', props.contentScroll && 'flex flex-col min-h-0', props.contentClass)}>
+          <section class={cn('bm:flex-1 bm:p-4', props.contentScroll && 'bm:flex bm:flex-col bm:min-h-0', props.contentClass)}>
             {props.contentScroll
-              ? <NScrollbar class="flex-1 min-h-0">{slots.default?.()}</NScrollbar>
+              ? <NScrollbar class="bm:flex-1 bm:min-h-0">{slots.default?.()}</NScrollbar>
               : slots.default?.()}
           </section>
         </main>
         {
           props.footer && (
             <footer
-              class={cn('p-4 h-16 flex items-center shadow-[0_-2px_4px_rgba(0,0,0,0.1)]', props.footerClass)}
+              class={cn('bm:p-4 bm:h-16 bm:flex bm:items-center bm:shadow-[0_-2px_4px_rgba(0,0,0,0.1)]', props.footerClass)}
               style={props.footerStyle}
             >
               {slots.footer?.() ?? 'Footer'}
@@ -432,7 +432,7 @@ export default defineComponent({
                 <div
                   ref={drawerMenuContainerRef}
                   class={cn(
-                    'h-full bg-zinc-800 text-white flex flex-col gap-2 min-h-0 overflow-hidden',
+                    'bm:h-full bm:bg-zinc-800 bm:text-white bm:flex bm:flex-col bm:gap-2 bm:min-h-0 bm:overflow-hidden',
                     props.siderClass
                   )}
                 >

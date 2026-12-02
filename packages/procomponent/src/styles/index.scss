@@ -1,12 +1,9 @@
-@use './flex.scss';
-@use './margin-pading.scss';
-@use './shadow.scss';
 @use './card.scss';
 
 .bm-form-label {
-    @extend .flex;
-    @extend .items-center;
-    @extend .gap-2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .bm-inline-block {
