@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { NDataTable, NMessageProvider } from 'naive-ui'
-import { defineComponent, h, nextTick, reactive } from 'vue'
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ProTable from '../src/components/ProTable/src'
 import ProForm from '../src/components/ProForm/src'
@@ -32,15 +32,18 @@ const baseColumns = [
 
 function mountTable(initial: Record<string, any> = {}) {
   const state = reactive({ columns: baseColumns, ...initial })
+  const tableRef = ref<any>()
   const wrapper = mount(
     defineComponent({
-      render: () => h(NMessageProvider, null, { default: () => h(ProTable as any, state) }),
+      render: () =>
+        h(NMessageProvider, null, { default: () => h(ProTable as any, { ...state, ref: tableRef }) }),
     }),
     { attachTo: document.body },
   )
   return {
     wrapper,
     state,
+    tableRef,
     table: () => wrapper.findComponent(ProTable as any),
     dataTable: () => wrapper.findComponent(NDataTable),
     form: () => wrapper.findComponent(ProForm as any),
@@ -282,6 +285,23 @@ describe('ProTable toolbar', () => {
 })
 
 describe('ProTable table props', () => {
+  it('composes renderCell with the empty-cell fallback', async () => {
+    const renderCell = vi.fn((value: any) => (value === '张三' ? h('strong', 'custom-cell') : undefined))
+    const { wrapper } = mountTable({ data: [{ name: '张三' }, { name: '' }], renderCell })
+    await flushPromises()
+
+    expect(renderCell).toHaveBeenCalled()
+    expect(wrapper.html()).toContain('custom-cell')
+    expect(wrapper.text()).toContain('-')
+  })
+
+  it('does not pass flexHeight to NDataTable', async () => {
+    const { dataTable } = mountTable({ height: 300 })
+    await flushPromises()
+
+    expect(dataTable().element.hasAttribute('flexHeight')).toBe(false)
+  })
+
   it('applies dataTableStyle to the table while keeping the height style', async () => {
     const { dataTable } = mountTable({
       height: 300,
@@ -359,6 +379,32 @@ describe('ProTable instance API', () => {
     expect(wrapper.findComponent(ProTable as any).emitted('update:searchModel')?.at(-1)?.[0]).toMatchObject({
       name: '赵六',
     })
+  })
+
+  it('syncs selected row keys with the table through setSelectedRowKeys', async () => {
+    const { tableRef, dataTable } = mountTable({ data: [{ id: 1, name: 'A' }], rowKey: (row: any) => row.id })
+    await flushPromises()
+
+    tableRef.value.setSelectedRowKeys([1])
+    await flushPromises()
+
+    expect(dataTable().props('checkedRowKeys')).toEqual([1])
+    expect(tableRef.value.checkedRowKeys).toEqual([1])
+    expect(tableRef.value.rowSelectionState).toEqual({
+      checkedRowKeys: [1],
+      selectedRows: [{ id: 1, name: 'A' }],
+    })
+  })
+
+  it('selects rows by row data through setSelectedRows', async () => {
+    const { tableRef, dataTable } = mountTable({ data: [{ id: 1, name: 'A' }], rowKey: (row: any) => row.id })
+    await flushPromises()
+
+    tableRef.value.setSelectedRows([{ id: 1, name: 'A' }])
+    await flushPromises()
+
+    expect(dataTable().props('checkedRowKeys')).toEqual([1])
+    expect(tableRef.value.selectedRows).toEqual([{ id: 1, name: 'A' }])
   })
 
   it('hides columns through setColumnsState', async () => {

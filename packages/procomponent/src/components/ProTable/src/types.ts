@@ -170,7 +170,7 @@ export const proTableProps = {
   /**
    * 工具栏配置
    * @type {ToolbarConfig}
-   * @deprecated 该配置项将在 v0.8.0 移除，请使用 toolbar 代替
+   * @deprecated 请使用 toolbar；仅在 toolbar 未显式设置同名字段时作为补充
    */
   toolbarConfig: {
     type: Object as PropType<ToolbarConfig>,
@@ -184,9 +184,7 @@ export const proTableProps = {
    */
   toolbar: {
     type: Object as PropType<ToolbarConfig>,
-    default: () => ({
-      createMode: 'button',
-    }),
+    default: () => ({}),
   },
   /**
    * 用于 request 查询的额外参数，一旦变化会触发重新加载
@@ -247,6 +245,15 @@ export type ProTableProps = typeof proTableProps
 
 /** ProTable 通过 expose 暴露给父组件的实例 API */
 export interface ProTableInstance {
+  /** 当前选中的行 key，可读写 */
+  checkedRowKeys: Ref<(string | number)[]>
+  /** 当前选中行数据（根据 checkedRowKeys 与表格数据计算） */
+  selectedRows: Ref<any[]>
+  /** 选中状态快照，包含 checkedRowKeys 与 selectedRows */
+  rowSelectionState: Ref<{
+    checkedRowKeys: (string | number)[]
+    selectedRows: any[]
+  }>
   /** 表格尺寸 */
   size: Ref<'small' | 'medium' | 'large'>
   /** 搜索区域容器引用 */
@@ -269,9 +276,9 @@ export interface ProTableInstance {
   setLoading: (loading: boolean) => void
   /** 设置选中行的 key */
   setSelectedRowKeys: (keys: (string | number)[]) => void
-  /** 设置选中行数据 */
+  /** 按行数据设置选中项（行需存在于当前表格数据中） */
   setSelectedRows: (rows: any[]) => void
-  /** 合并行选择配置 */
+  /** 设置选中状态，支持 { checkedRowKeys } / { selectedRowKeys } / { selectedRows } */
   setRowSelection: (rowSelection: Record<string, any>) => void
   /** 应用列状态（顺序 / 隐藏 / 固定），传 null 重置 */
   setColumnsState: (state: {

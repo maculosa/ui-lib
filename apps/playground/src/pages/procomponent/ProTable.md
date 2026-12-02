@@ -1113,6 +1113,9 @@ ProTable 的 props 合并了 naive-ui 的 `dataTableProps`，除上表自有属�
 | size | `Ref<'small' \| 'medium' \| 'large'>` | 当前表格密度，可读写 |
 | searchFormRef | `ProFormInstance \| null` | 搜索表单实例，`search` 为 `false` 时为 `null` |
 | searchRef | `NCard 实例 \| null` | 搜索栏卡片组件实例，`search` 为 `false` 时为 `null` |
+| checkedRowKeys | `(string \| number)[]` | 当前选中的行 key |
+| selectedRows | `any[]` | 当前选中行数据（由 `checkedRowKeys` 与表格数据计算） |
+| rowSelectionState | `{ checkedRowKeys, selectedRows }` | 选中状态快照 |
 
 实例方法：
 
@@ -1125,9 +1128,9 @@ ProTable 的 props 合并了 naive-ui 的 `dataTableProps`，除上表自有属�
 | setPagination | `(pagination: Record<string, any>) => void` | 更新分页（`page` / `pageSize` / `itemCount`），请求模式下随即重新请求 |
 | setTableData | `(data: any[]) => void` | 直接替换表格数据 |
 | setLoading | `(loading: boolean) => void` | 设置内部 loading，与 `loading` prop 取或 |
-| setSelectedRowKeys | `(keys: (string \| number)[]) => void` | 同步内部选中 key（用于删除按钮禁用判断），不会反向驱动未受控的表格选中列；受控请传 `checked-row-keys` |
-| setSelectedRows | `(rows: any[]) => void` | 记录选中行数据供业务读取 |
-| setRowSelection | `(rowSelection: Record<string, any>) => void` | 仅记录 rowSelection 状态；naive-ui 无表格级 `rowSelection`，多选请用 `{ type: 'selection' }` 列 |
+| setSelectedRowKeys | `(keys: (string \| number)[]) => void` | 设置选中 key，并同步驱动表格选中列与删除按钮 |
+| setSelectedRows | `(rows: any[]) => void` | 按行数据设置选中项（行需存在于当前表格数据中） |
+| setRowSelection | `(rowSelection: Record<string, any>) => void` | 设置选中状态，支持 `{ checkedRowKeys }` / `{ selectedRowKeys }` / `{ selectedRows }` |
 | setColumnsState | `(state: { order: string[], hidden: string[], declaredOrder?: string[], fixed?: Record<string, 'left' \| 'right' \| null> } \| null) => void` | 应用列顺序、显隐与固定，同步列设置面板；仅内存生效，不写 `localStorage`，传 `null` 恢复原始列 |
 
 `searchFormRef` 上可用的方法：
@@ -1210,8 +1213,6 @@ tableRef.value?.setColumnsState({
 
 | 成员 | 说明 |
 | --- | --- |
-| `setRowSelection` | 仅记录状态；naive-ui 没有表格级 `rowSelection`，多选请在列上配置 `{ type: 'selection' }` |
-| `setSelectedRowKeys` / `setSelectedRows` | 只同步内部状态（`setSelectedRowKeys` 影响删除按钮禁用判断），不会反向驱动未受控的表格选中列；需要受控请传 `checked-row-keys` |
 | 多列排序 | 请求模式只向 `request` 传递第一列排序（`sorter` 取数组首项）；工具栏排序优先于列头排序 |
 | 工具栏排序与列头排序 | 受控模式下两者都会生效：列头 `sorter` 由 NDataTable 本地排序，工具栏排序作用于传入的 `data`，同一列同时启用时分页/排序结果以列头为准，建议只保留一种 |
 | `toolbarConfig` | 已废弃，请改用 `toolbar` |

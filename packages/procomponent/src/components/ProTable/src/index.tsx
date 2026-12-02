@@ -103,7 +103,6 @@ export default defineComponent({
       if (props.height && !Number.isNaN(props.height)) {
         return {
           ...p,
-          flexHeight: true,
           style: { height: `${props.height}px` },
         }
       }
@@ -492,16 +491,37 @@ export default defineComponent({
 
     // ---------------- 选中状态 ----------------
 
-    const checkedRowKeys = ref<(string | number)[]>([])
-    const selectedRows = ref<any[]>([])
-    const rowSelectionState = ref<Record<string, any> | undefined>((props as Record<string, any>).rowSelection)
+    function getRowKey(row: any, index: number): string | number {
+      const rowKey = (props as Record<string, any>).rowKey
+      if (typeof rowKey === 'function') return rowKey(row, index)
+      if (typeof rowKey === 'string' && row != null) return row[rowKey]
+      return row?.key ?? row?.id ?? index
+    }
+
+    const checkedRowKeys = ref<(string | number)[]>(
+      Array.isArray((props as Record<string, any>).checkedRowKeys)
+        ? [...(props as Record<string, any>).checkedRowKeys]
+        : Array.isArray((props as Record<string, any>).defaultCheckedRowKeys)
+          ? [...(props as Record<string, any>).defaultCheckedRowKeys]
+          : [],
+    )
 
     watch(
-      () => (props as Record<string, any>).rowSelection,
-      (rowSelection) => {
-        rowSelectionState.value = rowSelection
+      () => (props as Record<string, any>).checkedRowKeys,
+      (keys) => {
+        if (Array.isArray(keys)) checkedRowKeys.value = [...keys]
       },
     )
+
+    const selectedRows = computed(() => {
+      const keySet = new Set(checkedRowKeys.value)
+      return displayData.value.filter((row, index) => keySet.has(getRowKey(row, index)))
+    })
+
+    const rowSelectionState = computed(() => ({
+      checkedRowKeys: checkedRowKeys.value,
+      selectedRows: selectedRows.value,
+    }))
 
     // ---------------- request 数据请求 ----------------
 
@@ -778,13 +798,17 @@ export default defineComponent({
     }
 
     function setSelectedRows(rows: any[]) {
-      selectedRows.value = Array.isArray(rows) ? rows : []
+      const nextRows = Array.isArray(rows) ? rows : []
+      checkedRowKeys.value = nextRows.map((row, index) => getRowKey(row, index))
     }
 
     function setRowSelection(rowSelection: Record<string, any>) {
-      rowSelectionState.value = {
-        ...(rowSelectionState.value || {}),
-        ...(rowSelection || {}),
+      const keys = rowSelection?.checkedRowKeys ?? rowSelection?.selectedRowKeys
+      if (Array.isArray(keys)) {
+        checkedRowKeys.value = [...keys]
+      }
+      else if (Array.isArray(rowSelection?.selectedRows)) {
+        setSelectedRows(rowSelection.selectedRows)
       }
     }
 
@@ -798,6 +822,9 @@ export default defineComponent({
     }
 
     expose({
+      checkedRowKeys,
+      selectedRows,
+      rowSelectionState,
       size,
       searchFormRef,
       searchRef,
@@ -814,6 +841,15 @@ export default defineComponent({
       setColumnsState,
     })
 
+    const mergedRenderCell = (value: any, row: any, column: any) => {
+      const userRenderCell = (props as Record<string, any>).renderCell
+      if (typeof userRenderCell === 'function') {
+        const rendered = userRenderCell(value, row, column)
+        if (rendered !== undefined && rendered !== null) return rendered
+      }
+      return renderEmptyCell(value)
+    }
+
     return () => {
       const OriginDataTable = (
         <NDataTable
@@ -823,8 +859,8 @@ export default defineComponent({
           size={size.value}
           loading={effectiveLoading.value}
           pagination={effectivePagination.value}
-          renderCell={renderEmptyCell}
-          flexHeight={isFlexLayout.value || props.height != null}
+          checkedRowKeys={checkedRowKeys.value}
+          renderCell={mergedRenderCell}
           style={mergedTableStyle.value}
           remote={props.request ? true : props.remote}
           scrollX={autoScrollX.value ?? props.scrollX}
