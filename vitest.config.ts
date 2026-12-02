@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     projects: [
       './apps/playground/vite.config.ts',
+      './packages/blocks/vite.config.ts',
       './packages/datav/vitest.config.ts',
       './packages/draw/vitest.config.ts',
       './packages/hooks/vitest.config.ts',

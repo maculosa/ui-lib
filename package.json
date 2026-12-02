@@ -10,8 +10,7 @@
     "build:draw": "pnpm run --filter @banmao/draw build",
     "build:hooks": "pnpm run --filter @banmao/hooks build",
     "build:blocks": "pnpm run --filter @banmao/blocks build",
-    "build:ui": "pnpm run --filter @banmao/ui build",
-    "build": "pnpm run build:hooks && pnpm run build:datav && pnpm run build:ui && pnpm run build:draw && pnpm run build:lib && pnpm run build:blocks",
+    "build": "pnpm run build:hooks && pnpm run build:datav && pnpm run build:draw && pnpm run build:lib && pnpm run build:blocks",
     "docs:dev": "vitepress dev apps/docs",
     "docs:build": "pnpm build && vitepress build apps/docs",
     "docs:preview": "vitepress preview apps/docs",
@@ -27,7 +26,9 @@
     "release:all": "pnpm build && pnpm release:only",
     "release:only": "changeset publish --registry=https://registry.npmjs.com/",
     "play": "pnpm run --filter ./apps/playground dev",
-    "play:build": "pnpm build && pnpm run --filter ./apps/playground build"
+    "play:build": "pnpm build && pnpm run --filter ./apps/playground build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r --if-present typecheck"
   },
   "publishConfig": {
     "access": "public"
