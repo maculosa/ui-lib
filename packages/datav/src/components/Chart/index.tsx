@@ -41,6 +41,7 @@ interface LegendOptions extends LegendOption {
 
 interface SeriesType {
     type: 'bar' | 'line' | 'scatter'
+    name?: string
     color?: string | string[]
 }
 
@@ -110,6 +111,7 @@ export default defineComponent({
                     if (item.type === 'bar') {
                         seriesArr.push({
                             type: item.type,
+                            name: item.name,
                             barWidth: props.barWidth,
                             color: linearColor,
                             universalTransition: {
@@ -123,6 +125,7 @@ export default defineComponent({
                     } else {
                         seriesArr.push({
                             type: item.type,
+                            name: item.name,
                             color: linearColor,
                             universalTransition: {
                                 enabled: true,
@@ -152,7 +155,7 @@ export default defineComponent({
                 legend: {
                     ...props.legend,
                     formatter: (name: string) => {
-                        return props.legend.mapData && props.legend.mapData[name]
+                        return props.legend.mapData?.[name] ?? name
                     }
                 },
                 xAxis: {
