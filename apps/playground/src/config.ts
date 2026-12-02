@@ -81,7 +81,7 @@ const proRaw: RawItem[] = [
     children: [
       { key: 'sidebar.watermark', url: '/procomponent/watermark', mirrored: true },
       { key: 'sidebar.naiveProvider', url: '/procomponent/naive-provider', mirrored: true },
-      { key: 'sidebar.tour', planned: true },
+      { key: 'sidebar.tour', url: '/procomponent/tour', mirrored: true },
     ],
   },
 ]

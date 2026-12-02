@@ -1,37 +1,32 @@
 import type { ExtractPropTypes } from 'vue'
 
-/**
- * Tour 步骤组件属性定义
- * @description 定义 Tour 步骤组件的可配置属性
- * @example
- * {
- *   title: '欢迎使用',
- *   description: '这是一个引导步骤'
- * }
- */
+/** 引导气泡面板属性 */
 export const tourStepProps = {
-    /**
-     * 步骤标题
-     * @description 显示在步骤引导框顶部的标题文本
-     * @default ''
-     */
-    title: {
-        type: String,
-        default: ''
-    },
-    /**
-     * 步骤描述
-     * @description 显示在步骤引导框中的详细描述文本
-     * @default ''
-     */
-    description: {
-        type: String,
-        default: ''
-    }
+  /** 步骤标题 */
+  title: {
+    type: String,
+    default: '',
+  },
+  /** 步骤描述 */
+  description: {
+    type: String,
+    default: '',
+  },
+  /** 当前步骤下标（从 0 开始） */
+  current: {
+    type: Number,
+    default: 0,
+  },
+  /** 步骤总数 */
+  total: {
+    type: Number,
+    default: 0,
+  },
+  /** 是否显示关闭按钮 */
+  closeable: {
+    type: Boolean,
+    default: true,
+  },
 } as const
 
-/**
- * Tour 步骤组件属性类型
- * @description 从 tourStepProps 中提取的 Vue 属性类型
- */
 export type TourStepProps = ExtractPropTypes<typeof tourStepProps>

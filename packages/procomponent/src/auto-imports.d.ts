@@ -42,6 +42,8 @@ declare global {
   const QueryFilterPlugin: typeof import('./components/QueryFilter/index').QueryFilterPlugin
   const StepsForm: typeof import('./components/StepsForm/index').StepsForm
   const StepsFormPlugin: typeof import('./components/StepsForm/index').StepsFormPlugin
+  const Tour: typeof import('./components/Tour/index').Tour
+  const TourPlugin: typeof import('./components/Tour/index').TourPlugin
   const Watermark: typeof import('./components/Watermark/index').Watermark
   const WatermarkPlugin: typeof import('./components/Watermark/index').WatermarkPlugin
   const computed: typeof import('vue').computed
@@ -61,6 +63,7 @@ declare global {
   const isRef: typeof import('vue').isRef
   const isShallow: typeof import('vue').isShallow
   const markRaw: typeof import('vue').markRaw
+  const naiveProviderProps: typeof import('./components/NaiveProvider/src/types').naiveProviderProps
   const nextTick: typeof import('vue').nextTick
   const onActivated: typeof import('vue').onActivated
   const onBeforeMount: typeof import('vue').onBeforeMount
@@ -89,6 +92,8 @@ declare global {
   const toRef: typeof import('vue').toRef
   const toRefs: typeof import('vue').toRefs
   const toValue: typeof import('vue').toValue
+  const tourEmits: typeof import('./components/Tour/src/types/tour').tourEmits
+  const tourProps: typeof import('./components/Tour/src/types/tour').tourProps
   const triggerRef: typeof import('vue').triggerRef
   const unref: typeof import('vue').unref
   const useAttrs: typeof import('vue').useAttrs
@@ -125,6 +130,9 @@ declare global {
   export type { ModalFormColumn, ModalFormEmits, ModalFormExpose, ModalFormFooterScope, ModalFormProps } from './components/ModalForm/index'
   import('./components/ModalForm/index')
   // @ts-ignore
+  export type { NaiveProviderChildProps, NaiveProviderProps } from './components/NaiveProvider/src/types'
+  import('./components/NaiveProvider/src/types')
+  // @ts-ignore
   export type { ProDescriptionsColumn, ProDescriptionsProps } from './components/ProDescriptions/index'
   import('./components/ProDescriptions/index')
   // @ts-ignore
@@ -151,6 +159,9 @@ declare global {
   // @ts-ignore
   export type { WatermarkGap, WatermarkProps } from './components/Watermark/src/types'
   import('./components/Watermark/src/types')
+  // @ts-ignore
+  export type { TourRect, TourPlacement, TourStep, TourProps, TourInstance } from './components/Tour/src/types/tour'
+  import('./components/Tour/src/types/tour')
   // @ts-ignore
   export type { ProLayoutInstance } from './components/ProLayout/index'
   import('./components/ProLayout/index')
@@ -198,6 +209,8 @@ declare module 'vue' {
     readonly QueryFilterPlugin: UnwrapRef<typeof import('./components/QueryFilter/index')['QueryFilterPlugin']>
     readonly StepsForm: UnwrapRef<typeof import('./components/StepsForm/index')['StepsForm']>
     readonly StepsFormPlugin: UnwrapRef<typeof import('./components/StepsForm/index')['StepsFormPlugin']>
+    readonly Tour: UnwrapRef<typeof import('./components/Tour/index')['Tour']>
+    readonly TourPlugin: UnwrapRef<typeof import('./components/Tour/index')['TourPlugin']>
     readonly Watermark: UnwrapRef<typeof import('./components/Watermark/index')['Watermark']>
     readonly WatermarkPlugin: UnwrapRef<typeof import('./components/Watermark/index')['WatermarkPlugin']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
@@ -217,6 +230,7 @@ declare module 'vue' {
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
+    readonly naiveProviderProps: UnwrapRef<typeof import('./components/NaiveProvider/src/types')['naiveProviderProps']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
     readonly onBeforeMount: UnwrapRef<typeof import('vue')['onBeforeMount']>
@@ -245,6 +259,8 @@ declare module 'vue' {
     readonly toRef: UnwrapRef<typeof import('vue')['toRef']>
     readonly toRefs: UnwrapRef<typeof import('vue')['toRefs']>
     readonly toValue: UnwrapRef<typeof import('vue')['toValue']>
+    readonly tourEmits: UnwrapRef<typeof import('./components/Tour/src/types/tour')['tourEmits']>
+    readonly tourProps: UnwrapRef<typeof import('./components/Tour/src/types/tour')['tourProps']>
     readonly triggerRef: UnwrapRef<typeof import('vue')['triggerRef']>
     readonly unref: UnwrapRef<typeof import('vue')['unref']>
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>

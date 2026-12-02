@@ -14,5 +14,6 @@ export * from "./ProTree";
 export * from "./QueryFilter";
 export * from "./StepsForm";
 export * from "./Watermark";
+export * from "./Tour";
 export * from "./ProLayout";
 export * from './Actions';

@@ -282,6 +282,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/en/procomponent/tour': RouteRecordInfo<
+      '/en/procomponent/tour',
+      '/en/procomponent/tour',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/en/procomponent/watermark': RouteRecordInfo<
       '/en/procomponent/watermark',
       '/en/procomponent/watermark',
@@ -453,6 +460,13 @@ declare module 'vue-router/auto-routes' {
     '/procomponent/StepsForm': RouteRecordInfo<
       '/procomponent/StepsForm',
       '/procomponent/StepsForm',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/procomponent/tour': RouteRecordInfo<
+      '/procomponent/tour',
+      '/procomponent/tour',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -706,6 +720,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/pages/en/procomponent/tour.md': {
+      routes:
+        | '/en/procomponent/tour'
+      views:
+        | never
+    }
     'src/pages/en/procomponent/watermark.md': {
       routes:
         | '/en/procomponent/watermark'
@@ -853,6 +873,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/procomponent/StepsForm.md': {
       routes:
         | '/procomponent/StepsForm'
+      views:
+        | never
+    }
+    'src/pages/procomponent/tour.md': {
+      routes:
+        | '/procomponent/tour'
       views:
         | never
     }

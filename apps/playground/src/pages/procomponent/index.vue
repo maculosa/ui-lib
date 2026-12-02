@@ -147,6 +147,7 @@ const catalog: CatalogItem[] = [
     name: 'Tour',
     descKey: 'tour',
     category: 'general',
+    url: '/procomponent/tour',
     tags: ['Guide'],
   },
 ]

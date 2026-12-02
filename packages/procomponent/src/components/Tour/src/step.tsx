@@ -1,85 +1,55 @@
-import { defineComponent, inject, toRefs } from "vue"
-import { NSpace, NButton } from 'naive-ui'
-import type { TourContext } from "./types/tour"
-import { tourKey } from "./helpers"
-import { tourStepProps } from "./types/step"
+import { computed, defineComponent } from 'vue'
+import { NButton, NSpace } from 'naive-ui'
+import { tourStepProps } from './types/step'
 
 import './styles/step.scss'
 
 export default defineComponent({
-    name: 'TourStep',
-    props: tourStepProps,
-    emits: ['close'],
-    setup(props, { emit }) {
+  name: 'TourStep',
+  props: tourStepProps,
+  emits: ['prev', 'next', 'close', 'finish'],
+  setup(props, { emit }) {
+    const isFirst = computed(() => props.current <= 0)
+    const isLast = computed(() => props.current >= props.total - 1)
 
-        const { title, description } = toRefs(props)
-
-        const tourContext = inject<TourContext>(tourKey, {} as TourContext)
-
-        const { current, total, onClose: tourOnClose, onFinish: tourOnFinish, onChange } = tourContext
-
-        const onClose = () => {
-            tourOnClose()
-            emit('close')
-        }
-
-        const onFinish = () => {
-            onClose()
-            tourOnFinish()
-        }
-
-        const onPrev = () => {
-            current.value -= 1
-
-            onChange()
-        }
-
-        const onNext = () => {
-            if (current.value >= total.value - 1) {
-                onFinish()
-            } else {
-                current.value += 1
-            }
-
-            onChange()
-        }
-
-        return () => (
-            <div class="tour-step">
-                <div class="tour-content_header">
-                    <div class="tour-content_header-title">{title.value}</div>
-                    <div class="tour-content_header-close">
-                        <button onClick={onClose}>X</button>
-                    </div>
-                </div>
-                <div class="tour-content_body">
-                    <span>{description.value}</span>
-                </div>
-                <div class="tour-content_footer">
-                    <span>{current.value + 1} / {total.value}</span>
-                    <NSpace justify="end">
-                        {current.value > 0 && (
-                            <NButton
-                                type="primary"
-                                size="small"
-                                onClick={onPrev}
-                            >
-                                上一步
-                            </NButton>
-                        )}
-                        {current.value <= total.value - 1 && (
-                            <NButton
-                                type="primary"
-                                size="small"
-                                onClick={onNext}
-                            >
-                                {current.value === total.value - 1 ? '结束' : '下一步'}
-                            </NButton>
-                        )}
-
-                    </NSpace>
-                </div>
-            </div>
-        )
-    }
+    return () => (
+      <div class="pro-tour__card" role="dialog" aria-label={props.title || 'Tour'}>
+        <div class="pro-tour__header">
+          <div class="pro-tour__title">{props.title}</div>
+          {props.closeable && (
+            <button
+              type="button"
+              class="pro-tour__close"
+              aria-label="关闭"
+              onClick={() => emit('close')}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          )}
+        </div>
+        <div class="pro-tour__body">{props.description}</div>
+        <div class="pro-tour__footer">
+          <span class="pro-tour__counter">
+            {props.current + 1} / {props.total}
+          </span>
+          <NSpace justify="end" size={8}>
+            {!isFirst.value && (
+              <NButton size="small" onClick={() => emit('prev')}>
+                上一步
+              </NButton>
+            )}
+            <NButton
+              size="small"
+              type="primary"
+              onClick={() => (isLast.value ? emit('finish') : emit('next'))}
+            >
+              {isLast.value ? '完成' : '下一步'}
+            </NButton>
+          </NSpace>
+        </div>
+      </div>
+    )
+  },
 })
