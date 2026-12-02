@@ -1,34 +1,45 @@
 import {
+  NConfigProvider,
+  NDialogProvider,
+  NGlobalStyle,
   NLoadingBarProvider,
   NMessageProvider,
   NModalProvider,
-  NDialogProvider,
   NNotificationProvider,
-  NConfigProvider
 } from 'naive-ui'
 import { defineComponent } from 'vue'
-import { NaiveProviderProps } from './types'
+import { naiveProviderProps } from './types'
 
 export default defineComponent({
   name: 'NaiveProvider',
-  props: NaiveProviderProps,
+  props: naiveProviderProps,
   setup(props, { slots }) {
-    const children = slots.default?.() || []
+    return () => {
+      // 顶层属性透传给 NConfigProvider，子 Provider 配置单独取出，避免泄漏成 DOM 属性
+      const {
+        globalStyle,
+        message,
+        notification,
+        dialog,
+        modal,
+        loadingBar,
+        ...configProviderProps
+      } = props
 
-    return () => (
-      <NConfigProvider {...props}> 
-        <NLoadingBarProvider>
-          <NMessageProvider>
-            <NNotificationProvider>
-              <NDialogProvider>
-                <NModalProvider>
-                  { children }
-                </NModalProvider>
-              </NDialogProvider>
-            </NNotificationProvider>
-          </NMessageProvider>
-        </NLoadingBarProvider>
-      </NConfigProvider>
-    )
+      return (
+        <NConfigProvider {...configProviderProps}>
+          {globalStyle ? <NGlobalStyle /> : null}
+          <NLoadingBarProvider {...loadingBar}>
+            <NMessageProvider {...message}>
+              <NNotificationProvider {...notification}>
+                <NDialogProvider {...dialog}>
+                  <NModalProvider {...modal}>{slots.default?.()}</NModalProvider>
+                </NDialogProvider>
+              </NNotificationProvider>
+            </NMessageProvider>
+          </NLoadingBarProvider>
+        </NConfigProvider>
+      )
+    }
   },
 })
