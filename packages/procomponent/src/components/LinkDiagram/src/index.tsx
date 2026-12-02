@@ -1,3 +1,4 @@
+import { NButton } from 'naive-ui'
 import type { PropType } from 'vue'
 import type { LinkDiagramProps } from './types'
 import { NoxDraw } from '@banmao/draw'
@@ -94,8 +95,8 @@ export default defineComponent({
     const draw = ref<any>()
 
     const size = computed(() => ({
-      width: width.value !== null ? `${width.value}px` : '100%',
-      height: height.value !== null ? `${height.value}px` : '100%'
+      width: typeof width.value === 'number' ? `${width.value}px` : (width.value ?? '100%'),
+      height: height.value != null ? `${height.value}px` : '100%'
     }))
 
     function handleImg() {
@@ -103,10 +104,7 @@ export default defineComponent({
         throw new Error('Graph instance is not available')
 
       try {
-        draw.value.toImg((dsd: any) => {
-          // eslint-disable-next-line no-console
-          console.log(dsd)
-        })
+        draw.value.toImg(() => {})
       }
       catch (error) {
         console.error('Failed to export image: ', error)
@@ -192,10 +190,10 @@ export default defineComponent({
     onUnmounted(() => draw.value?.destroy?.())
 
     return () => (
-      <div class="shadow-md" style={size.value}>
-        <n-button onClick={handleImg}>
+      <div class="bm:shadow-md" style={size.value}>
+        <NButton onClick={handleImg}>
           导出图片
-        </n-button>
+        </NButton>
         <div id={containerId} />
       </div>
     )

@@ -1113,6 +1113,9 @@ Members available through a `ref`:
 | size | `Ref<'small' \| 'medium' \| 'large'>` | Current table density, read/write |
 | searchFormRef | `ProFormInstance \| null` | Search form instance, `null` when `search` is `false` |
 | searchRef | `NCard instance \| null` | Search card instance, `null` when `search` is `false` |
+| checkedRowKeys | `(string \| number)[]` | Currently selected row keys |
+| selectedRows | `any[]` | Currently selected rows (derived from `checkedRowKeys` and table data) |
+| rowSelectionState | `{ checkedRowKeys, selectedRows }` | Selection state snapshot |
 
 Instance methods:
 
@@ -1125,9 +1128,9 @@ Instance methods:
 | setPagination | `(pagination: Record<string, any>) => void` | Update pagination (`page` / `pageSize` / `itemCount`); re-requests in request mode |
 | setTableData | `(data: any[]) => void` | Replace the table data |
 | setLoading | `(loading: boolean) => void` | Set internal loading, OR-ed with the `loading` prop |
-| setSelectedRowKeys | `(keys: (string \| number)[]) => void` | Sync internal selected keys (used for the delete button); does not drive an uncontrolled table selection column — use `checked-row-keys` for that |
-| setSelectedRows | `(rows: any[]) => void` | Record the selected rows for your code to read |
-| setRowSelection | `(rowSelection: Record<string, any>) => void` | Record row-selection state only; naive-ui has no table-level `rowSelection`, use a `{ type: 'selection' }` column |
+| setSelectedRowKeys | `(keys: (string \| number)[]) => void` | Set selected keys; updates the table selection column and the delete button |
+| setSelectedRows | `(rows: any[]) => void` | Select rows by row data (rows must exist in the current table data) |
+| setRowSelection | `(rowSelection: Record<string, any>) => void` | Set selection state; supports `{ checkedRowKeys }` / `{ selectedRowKeys }` / `{ selectedRows }` |
 | setColumnsState | `(state: { order: string[], hidden: string[], declaredOrder?: string[], fixed?: Record<string, 'left' \| 'right' \| null> } \| null) => void` | Apply column order, visibility and pinning and sync the panel; in memory only, never writes `localStorage`; `null` restores the original columns |
 
 Methods available on `searchFormRef`:
@@ -1210,8 +1213,6 @@ Version 0.8.3 still has the following limitations:
 
 | Item | Notes |
 | --- | --- |
-| `setRowSelection` | Records state only; naive-ui has no table-level `rowSelection`, use a `{ type: 'selection' }` column |
-| `setSelectedRowKeys` / `setSelectedRows` | Only sync internal state (`setSelectedRowKeys` affects the delete button); they do not drive an uncontrolled table selection column — pass `checked-row-keys` for controlled selection |
 | Multi-column sorting | Request mode only passes the first sorter to `request`; toolbar sorting takes precedence over header sorting |
 | Toolbar sorting vs. header sorting | In controlled mode both apply: the header sorter sorts locally in NDataTable, toolbar sorting works on the passed `data`; when the same column is enabled in both, paging / sorting follows the header. Keep only one |
 | `toolbarConfig` | Deprecated; use `toolbar` |

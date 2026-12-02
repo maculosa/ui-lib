@@ -150,7 +150,7 @@ describe('ProLayout footer and header', () => {
         const header = wrapper.find('header')
         expect(header.classes()).toContain('text-zinc-900')
         expect(header.classes()).not.toContain('text-white')
-        expect(wrapper.find('header .text-lg').classes()).not.toContain('text-white')
+        expect(wrapper.find('header .bm\\:text-lg').classes()).not.toContain('text-white')
     })
 })
 

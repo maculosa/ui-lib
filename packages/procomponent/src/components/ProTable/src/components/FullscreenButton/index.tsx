@@ -32,8 +32,8 @@ export default defineComponent({
           trigger: () => (
             <NButton size="small" quaternary onClick={() => emit('click')}>
               {props.active
-                ? <BmIconMinimize class="text-16px" />
-                : <BmIconMaximize class="text-16px" />}
+                ? <BmIconMinimize class="bm:text-[16px]" />
+                : <BmIconMaximize class="bm:text-[16px]" />}
             </NButton>
           ),
           default: () => tooltip.value,

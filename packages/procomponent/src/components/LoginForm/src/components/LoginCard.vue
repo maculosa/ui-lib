@@ -7,11 +7,11 @@ const { title, description, shadow, rounded, border, class: className } = define
 const baseStyles = [
     'backdrop-blur-4',
     'text-card-foreground',
-    'mx-auto',
-    'max-w-sm',
-    'bg-zinc-50/60',
-    'dark:bg-zinc-800/60',
-    'backdrop-blur-[2px]'
+    'bm:mx-auto',
+    'bm:max-w-sm',
+    'bm:bg-zinc-50/60',
+    'bm:dark:bg-zinc-800/60',
+    'bm:backdrop-blur-[2px]'
 ]
 </script>
 
@@ -19,21 +19,21 @@ const baseStyles = [
     <div :class="cn(
         baseStyles,
         {
-            'shadow-xl': shadow ?? false,
-            'rounded-xl': rounded ?? false,
-            'border': border ?? false
+            'bm:shadow-xl': shadow ?? false,
+            'bm:rounded-xl': rounded ?? false,
+            'bm:border': border ?? false
         },
         className
     )">
-        <div :class="cn('flex flex-col gap-y-1.5 p-6')">
-            <h3 class="font-semibold tracking-tight text-2xl dark:text-gray-100">
+        <div :class="cn('bm:flex bm:flex-col bm:gap-y-1.5 bm:p-6')">
+            <h3 class="bm:font-semibold bm:tracking-tight bm:text-2xl bm:dark:text-gray-100">
                 {{ title }}
             </h3>
-            <p v-if="description" class="text-sm dark:text-gray-300">
+            <p v-if="description" class="bm:text-sm bm:dark:text-gray-300">
                 {{ description }}
             </p>
         </div>
-        <div class="p-6 pt-0" aria-live="polite">
+        <div class="bm:p-6 bm:pt-0" aria-live="polite">
             <slot />
         </div>
     </div>

@@ -10,7 +10,8 @@
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
     "format": "prettier --write \"src/**/*.{vue,ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"src/**/*.{vue,ts,tsx,js,jsx,json,md}\"",
-    "type-check": "vue-tsc --noEmit"
+    "type-check": "vue-tsc --noEmit",
+    "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
     "@banmao/datav": "workspace:^",

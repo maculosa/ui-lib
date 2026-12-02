@@ -329,7 +329,7 @@ export default defineComponent({
                   ...(column.tooltip
                     ? {
                         label: () => (
-                          <div class="flex gap-2 items-center">
+                          <div class="bm:flex bm:gap-2 bm:items-center">
                             <span>{column.title}</span>
                             <NTooltip trigger="hover">
                               {{

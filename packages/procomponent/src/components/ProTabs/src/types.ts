@@ -198,7 +198,7 @@ export const proTabsProps = {
     /** 面板容器附加类名 */
     panelClass: {
         type: String,
-        default: 'mt-3',
+        default: 'bm:mt-3',
     },
     /** 虚拟滚动：true 强制开启，'auto' 达到阈值时开启；开启后拖拽不可用 */
     virtual: {

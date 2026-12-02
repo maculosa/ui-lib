@@ -1,7 +1,7 @@
 {
   "name": "@banmao/draw",
-  "private": true,
   "version": "0.0.4",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {
@@ -19,6 +19,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "typecheck": "vue-tsc -b",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -41,5 +42,8 @@
   "dependencies": {
     "@antv/x6": "^2.18.1",
     "@antv/x6-plugin-export": "^2.1.6"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

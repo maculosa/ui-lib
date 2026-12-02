@@ -108,7 +108,7 @@ export default defineComponent({
             >
               <NButton type="primary" ghost size="small" onClick={handleCreate}>
                 {{
-                  icon: () => <BmIconPlus class="mr-4px text-16px" />,
+                  icon: () => <BmIconPlus class="bm:mr-[4px] bm:text-[16px]" />,
                   default: () => createLabel.value,
                 }}
               </NButton>
@@ -125,7 +125,7 @@ export default defineComponent({
               <NButton type="primary" ghost size="small" onClick={handleCreate}>
                 {{
                   default: () => createLabel.value,
-                  icon: () => <BmIconPlus class="mr-4px text-16px" />,
+                  icon: () => <BmIconPlus class="bm:mr-[4px] bm:text-[16px]" />,
                 }}
               </NButton>
             </DrawerForm>
@@ -136,7 +136,7 @@ export default defineComponent({
           (config.value.create === true && isButton.value) && (
             <NButton type="primary" ghost size="small" onClick={handleCreate}>
               {{
-                icon: () => <BmIconPlus class="mr-4px text-16px" />,
+                icon: () => <BmIconPlus class="bm:mr-[4px] bm:text-[16px]" />,
                 default: () => createLabel.value,
               }}
             </NButton>
@@ -147,7 +147,7 @@ export default defineComponent({
           config.value.delete === true && (
             <NButton type="error" ghost size="small" disabled={props.deleteDisabled} onClick={handleDelete}>
               {{
-                icon: () => <BmIconDelete class="mr-4px text-16px" />,
+                icon: () => <BmIconDelete class="bm:mr-[4px] bm:text-[16px]" />,
                 default: () => deleteLabel.value,
               }}
             </NButton>
@@ -158,7 +158,7 @@ export default defineComponent({
           config.value.export === true && (
             <NButton type="info" ghost size="small" onClick={handleExportData}>
               {{
-                icon: () => <BmIconDownload class="mr-4px text-16px" />,
+                icon: () => <BmIconDownload class="bm:mr-[4px] bm:text-[16px]" />,
                 default: () => exportLabel.value,
               }}
             </NButton>
@@ -169,7 +169,7 @@ export default defineComponent({
           config.value.print === true && (
             <NButton size="small" onClick={handlePrint}>
               {{
-                icon: () => <BmIconPrint class="mr-4px text-16px" />,
+                icon: () => <BmIconPrint class="bm:mr-[4px] bm:text-[16px]" />,
                 default: () => printLabel.value,
               }}
             </NButton>
@@ -180,7 +180,7 @@ export default defineComponent({
           config.value.import === true && (
             <NButton size="small" onClick={handleImport}>
               {{
-                icon: () => <BmIconUpload class="mr-4px text-16px" />,
+                icon: () => <BmIconUpload class="bm:mr-[4px] bm:text-[16px]" />,
                 default: () => importLabel.value,
               }}
             </NButton>

@@ -260,7 +260,7 @@ const VueDraggableItem = defineComponent({
       const { fixed } = element.value;
       return (
         <div class="drag-list-item">
-          <BmIconDragDrop class="text-24px cursor-move" />
+          <BmIconDragDrop class="bm:text-[24px] bm:cursor-move" />
           <NCheckbox v-model:checked={element.value.checked}>
             {element.value.type === "selection"
               ? "多选框"
@@ -524,7 +524,7 @@ export default defineComponent({
         {{
           trigger: () => (
             <NButton size="small" quaternary>
-              <BmIconSettings class="mr-4px text-16px" />
+              <BmIconSettings class="bm:mr-[4px] bm:text-[16px]" />
               {props.label && <span>{props.label}</span>}
             </NButton>
           ),

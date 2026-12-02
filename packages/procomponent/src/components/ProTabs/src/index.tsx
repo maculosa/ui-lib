@@ -418,25 +418,25 @@ export default defineComponent({
         const renderPanelStatus = (option: TabOption, text: string, retry: boolean, error?: Error) => (
             <div
                 role={retry ? 'alert' : 'status'}
-                class="flex min-h-[96px] w-full flex-col items-center justify-center gap-2 px-4 text-center text-sm text-[var(--color-foreground-secondary,#57534a)]"
+                class="bm:flex bm:min-h-[96px] bm:w-full bm:flex-col bm:items-center bm:justify-center bm:gap-2 bm:px-4 bm:text-center bm:text-sm bm:text-[var(--color-foreground-secondary,#57534a)]"
             >
                 {!retry && (
                     <span
                         aria-hidden="true"
-                        class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+                        class="bm:h-4 bm:w-4 bm:animate-spin bm:rounded-full bm:border-2 bm:border-current bm:border-t-transparent"
                     />
                 )}
                 <span>{text}</span>
                 {retry && (
                     <button
                         type="button"
-                        class="cursor-pointer rounded-[2px] border border-[var(--color-divider,#dfdacc)] px-3 py-1 text-[var(--color-accent,#f04e23)] hover:bg-[var(--color-hover,rgba(240,78,35,0.05))]"
+                        class="bm:cursor-pointer bm:rounded-[2px] bm:border bm:border-[var(--color-divider,#dfdacc)] bm:px-3 bm:py-1 bm:text-[var(--color-accent,#f04e23)] bm:hover:bg-[var(--color-hover,rgba(240,78,35,0.05))]"
                         onClick={() => reloadPanel(option.key)}
                     >
                         {props.panelRetryText}
                     </button>
                 )}
-                {retry && error?.message && <span class="text-xs opacity-70">{error.message}</span>}
+                {retry && error?.message && <span class="bm:text-xs bm:opacity-70">{error.message}</span>}
             </div>
         )
 
@@ -484,7 +484,7 @@ export default defineComponent({
             const visible = neededPanelOptions.value
             if (!visible.length) return null
             return (
-                <div class={cn('w-full', props.panelClass)}>
+                <div class={cn('bm:w-full', props.panelClass)}>
                     {visible.map(option => (
                         <div
                             key={option.key}
@@ -493,7 +493,7 @@ export default defineComponent({
                             aria-labelledby={tabId(option)}
                             tabindex={0}
                             hidden={option.key !== currentActive.value}
-                            class="focus-visible:outline-none"
+                            class="bm:focus-visible:outline-none"
                         >
                             {resolvePanel(option)}
                         </div>
@@ -681,11 +681,11 @@ export default defineComponent({
             if (badge === undefined || badge === null) return null
             if (typeof badge === 'function') return badge(option)
             if (badge === 'dot') {
-                return <span aria-hidden="true" class="ml-1 h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent,#f04e23)]" />
+                return <span aria-hidden="true" class="bm:ml-1 bm:h-2 bm:w-2 bm:shrink-0 bm:rounded-full bm:bg-[var(--color-accent,#f04e23)]" />
             }
             const max = option.badgeMax ?? props.badgeMax
             return (
-                <span class={cn('ml-1 shrink-0 rounded-full text-center text-white bg-[var(--color-accent,#f04e23)]', tokens.value.badge)}>
+                <span class={cn('bm:ml-1 bm:shrink-0 bm:rounded-full bm:text-center bm:text-white bm:bg-[var(--color-accent,#f04e23)]', tokens.value.badge)}>
                     {formatBadge(badge, max)}
                 </span>
             )
@@ -694,7 +694,7 @@ export default defineComponent({
         const renderRenameInput = (option: TabOption) => (
             <input
                 ref={(el: any) => { renameInputRef.value = (el as HTMLInputElement | null) ?? null }}
-                class="pro-tabs-rename-input w-24 min-w-0 border-b border-[var(--color-accent,#f04e23)] bg-transparent outline-none"
+                class="pro-tabs-rename-input bm:w-24 bm:min-w-0 bm:border-b bm:border-[var(--color-accent,#f04e23)] bm:bg-transparent bm:outline-none"
                 value={renameValue.value}
                 onInput={(event: Event) => { renameValue.value = (event.target as HTMLInputElement).value }}
                 onClick={(event: MouseEvent) => event.stopPropagation()}
@@ -720,8 +720,8 @@ export default defineComponent({
             const icon = option.icon || props.icon
             return (
                 <>
-                    {icon && <Icon icon={icon} class={cn('shrink-0', tokens.value.icon)} />}
-                    <span class="truncate">{option.label}</span>
+                    {icon && <Icon icon={icon} class={cn('bm:shrink-0', tokens.value.icon)} />}
+                    <span class="bm:truncate">{option.label}</span>
                     {renderBadge(option)}
                 </>
             )
@@ -752,20 +752,20 @@ export default defineComponent({
                     tabindex={option.disabled ? -1 : (rovingKey.value === option.key ? 0 : -1)}
                     data-drag-disabled={option.disabled || isRouteVirtual(option) ? 'true' : undefined}
                     class={cn(
-                        'relative flex items-center gap-1.5 shrink-0 cursor-pointer select-none transition-colors',
+                        'bm:relative bm:flex bm:items-center bm:gap-1.5 bm:shrink-0 bm:cursor-pointer bm:select-none bm:transition-colors',
                         tokens.value.tabPadding,
                         tokens.value.text,
                         isLine ? tokens.value.lineTab : tokens.value.cardTab,
-                        !isLine && (props.rounded ? 'rounded-full' : 'rounded-[2px]'),
+                        !isLine && (props.rounded ? 'bm:rounded-full' : 'bm:rounded-[2px]'),
                         active
-                            ? 'font-medium text-[var(--color-accent,#f04e23)]'
-                            : 'text-[var(--color-foreground-secondary,#57534a)]',
-                        !isLine && active && 'bg-[var(--color-selected,rgba(240,78,35,0.09))]',
+                            ? 'bm:font-medium bm:text-[var(--color-accent,#f04e23)]'
+                            : 'bm:text-[var(--color-foreground-secondary,#57534a)]',
+                        !isLine && active && 'bm:bg-[var(--color-selected,rgba(240,78,35,0.09))]',
                         option.disabled
-                            ? 'opacity-45 cursor-not-allowed'
+                            ? 'bm:opacity-45 bm:cursor-not-allowed'
                             : !active && (isLine
-                                ? 'hover:text-[var(--color-foreground,#1c1a15)]'
-                                : 'hover:bg-[var(--color-hover,rgba(240,78,35,0.05))]')
+                                ? 'bm:hover:text-[var(--color-foreground,#1c1a15)]'
+                                : 'bm:hover:bg-[var(--color-hover,rgba(240,78,35,0.05))]')
                     )}
                     onClick={() => select(option)}
                     onDblclick={() => startRename(option)}
@@ -777,7 +777,7 @@ export default defineComponent({
                         <button
                             type="button"
                             aria-label={`${props.closeLabel} ${option.label}`}
-                            class={cn('pro-tabs-close ml-1 flex items-center opacity-60 hover:opacity-100 cursor-pointer', tokens.value.close)}
+                            class={cn('pro-tabs-close bm:ml-1 bm:flex bm:items-center bm:opacity-60 bm:hover:opacity-100 bm:cursor-pointer', tokens.value.close)}
                             onClick={(event: MouseEvent) => {
                                 event.stopPropagation()
                                 emit('close', option.key)
@@ -787,7 +787,7 @@ export default defineComponent({
                         </button>
                     )}
                     {isLine && active && (
-                        <span class="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--color-accent,#f04e23)]" />
+                        <span class="bm:absolute bm:left-0 bm:right-0 bm:bottom-0 bm:h-[2px] bm:bg-[var(--color-accent,#f04e23)]" />
                     )}
                 </div>
             )
@@ -800,7 +800,7 @@ export default defineComponent({
                     key={`spacer-${position}`}
                     data-pro-tabs-spacer={position}
                     aria-hidden="true"
-                    class="shrink-0"
+                    class="bm:shrink-0"
                     style={{ width: `${Math.round(width)}px` }}
                 />
             )
@@ -814,7 +814,7 @@ export default defineComponent({
                     aria-label={props.addLabel}
                     title={props.addLabel}
                     class={cn(
-                        'shrink-0 flex items-center gap-1 opacity-60 hover:opacity-100 cursor-pointer transition-opacity',
+                        'bm:shrink-0 bm:flex bm:items-center bm:gap-1 bm:opacity-60 bm:hover:opacity-100 bm:cursor-pointer bm:transition-opacity',
                         tokens.value.tabPadding,
                         tokens.value.text
                     )}
@@ -830,14 +830,14 @@ export default defineComponent({
         }
 
         const tablistClass = () => cn(
-            'flex items-center min-w-full w-max',
+            'bm:flex bm:items-center bm:min-w-full bm:w-max',
             tokens.value.gap,
             tokens.value.barMinHeight,
             props.type === 'card'
-                ? 'bg-[var(--color-fill,#ece8de)]'
-                : 'border-b border-[var(--color-divider,#dfdacc)]',
-            props.inset ? 'px-1' : 'px-0',
-            props.type === 'card' && (props.rounded ? 'rounded-full' : 'rounded-[2px]')
+                ? 'bm:bg-[var(--color-fill,#ece8de)]'
+                : 'bm:border-b bm:border-[var(--color-divider,#dfdacc)]',
+            props.inset ? 'bm:px-1' : 'bm:px-0',
+            props.type === 'card' && (props.rounded ? 'bm:rounded-full' : 'bm:rounded-[2px]')
         )
 
         const renderTablist = () => {
@@ -885,15 +885,15 @@ export default defineComponent({
             const visible = props.scrollButtons && (direction === 'left' ? canScrollLeft.value : canScrollRight.value)
             if (!visible) return null
             const gradient = props.type === 'card'
-                ? 'from-[var(--color-fill,#ece8de)]'
-                : 'from-[var(--color-background,#fff)]'
+                ? 'bm:from-[var(--color-fill,#ece8de)]'
+                : 'bm:from-[var(--color-background,#fff)]'
             return (
                 <div
                     class={cn(
-                        'pointer-events-none absolute inset-y-0 z-10 flex w-8 items-center to-transparent',
+                        'bm:pointer-events-none bm:absolute bm:inset-y-0 bm:z-10 bm:flex bm:w-8 bm:items-center bm:to-transparent',
                         direction === 'left'
-                            ? 'left-0 justify-start bg-gradient-to-r'
-                            : 'right-0 justify-end bg-gradient-to-l',
+                            ? 'bm:left-0 bm:justify-start bm:bg-gradient-to-r'
+                            : 'bm:right-0 bm:justify-end bm:bg-gradient-to-l',
                         gradient
                     )}
                 >
@@ -901,12 +901,12 @@ export default defineComponent({
                         type="button"
                         aria-label={direction === 'left' ? props.scrollLeftLabel : props.scrollRightLabel}
                         title={direction === 'left' ? props.scrollLeftLabel : props.scrollRightLabel}
-                        class="pointer-events-auto flex h-6 w-6 items-center justify-center rounded-full border border-[var(--color-divider,#dfdacc)] bg-[var(--color-surface,#faf8f3)] text-[var(--color-foreground-secondary,#57534a)] shadow-sm cursor-pointer hover:text-[var(--color-accent,#f04e23)]"
+                        class="bm:pointer-events-auto bm:flex bm:h-6 bm:w-6 bm:items-center bm:justify-center bm:rounded-full bm:border bm:border-[var(--color-divider,#dfdacc)] bm:bg-[var(--color-surface,#faf8f3)] bm:text-[var(--color-foreground-secondary,#57534a)] bm:shadow-sm bm:cursor-pointer bm:hover:text-[var(--color-accent,#f04e23)]"
                         onClick={() => scrollByViewport(direction === 'left' ? -1 : 1)}
                     >
                         <svg
                             viewBox="0 0 24 24"
-                            class="h-4 w-4"
+                            class="bm:h-4 bm:w-4"
                             fill="none"
                             stroke="currentColor"
                             stroke-width="2"
@@ -932,12 +932,12 @@ export default defineComponent({
         })
 
         return () => (
-            <div class={cn('relative w-full flex', hasPanel.value && 'flex-col', props.class)} style={props.style}>
-                <div class="relative flex w-full min-w-0">
+            <div class={cn('bm:relative bm:w-full bm:flex', hasPanel.value && 'bm:flex-col', props.class)} style={props.style}>
+                <div class="bm:relative bm:flex bm:w-full bm:min-w-0">
                     <div
                         ref={scrollerRef}
                         data-pro-tabs-scroller=""
-                        class="flex-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        class="bm:flex-1 bm:min-w-0 bm:overflow-x-auto bm:[scrollbar-width:none] bm:[&::-webkit-scrollbar]:hidden"
                     >
                         {renderTablist()}
                     </div>

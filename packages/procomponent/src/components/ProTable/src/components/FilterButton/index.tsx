@@ -206,7 +206,7 @@ export default defineComponent({
             style={{ flexShrink: 0 }}
             onClick={() => handleRemove(index)}
           >
-            <BmIconDelete class="text-14px" />
+            <BmIconDelete class="bm:text-[14px]" />
           </NButton>
         </div>
       )
@@ -226,7 +226,7 @@ export default defineComponent({
               {{
                 trigger: () => (
                   <NButton size="small" quaternary type={activeCount.value > 0 ? 'primary' : undefined}>
-                    <BmIconFilter class="text-16px" />
+                    <BmIconFilter class="bm:text-[16px]" />
                   </NButton>
                 ),
                 default: () => tooltip.value,
@@ -250,7 +250,7 @@ export default defineComponent({
                     onClick={handleAdd}
                   >
                     {{
-                      icon: () => <BmIconPlus class="text-14px" />,
+                      icon: () => <BmIconPlus class="bm:text-[14px]" />,
                       default: () => '添加筛选条件',
                     }}
                   </NButton>

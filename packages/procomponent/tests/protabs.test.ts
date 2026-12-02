@@ -145,7 +145,7 @@ describe('ProTabs 选中与键盘', () => {
         const wrapper = mountTabs({ defaultActive: 'a', draggable: true })
         const tablist = wrapper.find('[role="tablist"]')
         expect(tablist.exists()).toBe(true)
-        expect(tablist.classes()).toContain('min-h-[40px]')
+        expect(tablist.classes()).toContain('bm:min-h-[40px]')
         await tabsOf(wrapper)[0].trigger('keydown', { key: 'ArrowRight', altKey: true })
         expect(wrapper.emitted('reorder')?.[0]).toEqual([['b', 'a', 'c', 'd'], 0, 1])
         wrapper.unmount()
@@ -221,7 +221,7 @@ describe('ProTabs 徽标', () => {
         custom.unmount()
 
         const dot = mountTabs({ options: [{ label: 'A', key: 'a', badge: 'dot' }] })
-        expect(tabsOf(dot)[0].html()).toContain('h-2 w-2')
+        expect(tabsOf(dot)[0].html()).toContain('bm:h-2 bm:w-2')
         dot.unmount()
 
         const render = mountTabs({
@@ -292,17 +292,17 @@ describe('ProTabs 新增、重命名与路由', () => {
 describe('ProTabs 尺寸与滚动', () => {
     it('size 切换 token 类名', () => {
         const medium = mountTabs()
-        expect(tabsOf(medium)[0].classes()).toContain('h-8')
+        expect(tabsOf(medium)[0].classes()).toContain('bm:h-8')
         medium.unmount()
 
         const small = mountTabs({ size: 'small' })
-        expect(tabsOf(small)[0].classes()).toContain('h-7')
-        expect(tabsOf(small)[0].classes()).toContain('text-[13px]')
+        expect(tabsOf(small)[0].classes()).toContain('bm:h-7')
+        expect(tabsOf(small)[0].classes()).toContain('bm:text-[13px]')
         small.unmount()
 
         const large = mountTabs({ size: 'large' })
-        expect(tabsOf(large)[0].classes()).toContain('h-9')
-        expect(tabsOf(large)[0].classes()).toContain('text-[15px]')
+        expect(tabsOf(large)[0].classes()).toContain('bm:h-9')
+        expect(tabsOf(large)[0].classes()).toContain('bm:text-[15px]')
         large.unmount()
     })
 
