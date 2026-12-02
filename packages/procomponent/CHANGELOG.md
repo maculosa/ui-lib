@@ -1,5 +1,20 @@
 # @banmao/procomponent
 
+## 0.9.0
+
+### Minor Changes
+
+- c1f6f17: NaiveProvider 完善：新增 `message` / `notification` / `dialog` / `modal` / `loadingBar` 属性，分别透传给对应的 Naive UI Provider；新增 `globalStyle` 用于挂载 `NGlobalStyle`；默认插槽改为在渲染期调用，内容变化可正常更新；顶层 props 仍透传给 `NConfigProvider`，并导出 `NaiveProviderProps`、`NaiveProviderChildProps` 类型。
+- 690444d: ProDescriptions 新增 `emptyText` 空值占位（默认 `-`）与 `labelWidth` 标签宽度属性。
+- a3147fd: ProText 补齐与修复文本能力：`type` 现在会透传给 NText（此前只声明未生效），省略模式不再丢失 `class` / `style` 等属性；新增 `copy` / `copy-error` 事件、`copyTooltip` / `copiedTooltip` 文案属性，复制按钮支持键盘操作并在容器宽度变化后重新计算省略。
+- f197b90: 新增 ProTree 树形组件：在 Naive UI NTree 之上提供标题、搜索过滤、展开工具栏、加载 / 空状态与节点操作区，并透传 NTree props 与事件。
+- e8d382c: Tour 漫游引导组件：新增配置式 `steps`（`title` / `description` / `target` / `placement`），采用 SVG `evenodd` 镂空遮罩；气泡四向定位，空间不足时自动翻转并在视口内夹取。遮罩默认不拦截交互，`maskClosable` 可点击关闭，`closeable` 提供关闭按钮并支持 Esc；切换步骤时自动滚动目标（`scrollIntoView`）。暴露 `start` / `next` / `prev` / `goTo` / `finish` / `close` 命令式 API，并导出 `TourProps`、`TourStep`、`TourPlacement`、`TourInstance`、`TourRect` 类型。同步新增组件文档与示例。
+- 306a3e5: Watermark 水印完善：重做画布平铺，按旋转后的文本包围盒计算瓦片尺寸，长文本不再产生过大的纵向空白；新增 `fontWeight`、`fontFamily`、`zIndex` 属性，`gap` 支持 `[水平, 垂直]`；默认颜色改为半透明 `rgba(0, 0, 0, 0.15)`；改用更轻量的监听（container childList + overlay attributes）实现可控的防篡改重建，并在卸载时清理覆盖层。
+
+### Patch Changes
+
+- 487e988: 补充 ProDescriptions 的 `ProDescriptionsColumn`、`ProDescriptionsProps` 类型导出，便于业务方复用列配置类型。
+
 ## 0.8.3
 
 ### Patch Changes
