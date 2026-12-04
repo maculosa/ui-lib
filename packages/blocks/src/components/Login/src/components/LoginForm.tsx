@@ -29,20 +29,17 @@ export default defineComponent({
 
         const formRef = ref<FormInst | null>(null)
 
-        const handleLogin = () => {
-            formRef.value?.validate((errors) => {
-                if (!errors) {
-                    emit('finish', toRaw(formData))
-                } else {
-                    console.error(errors)
-                    emit('error', errors)
-                }
-            })
+        const handleLogin = async () => {
+            try {
+                await formRef.value?.validate()
+                emit('finish', toRaw(formData))
+            } catch (errors) {
+                emit('error', errors)
+            }
         }
 
         const handleLoginWithWeChat = () => {
-            console.error('Weixin login is not supported yet.')
-            emit('wechatFinish')
+            emit('wechatFinish', {})
         }
         // console.log({ slot: slots.default })
 

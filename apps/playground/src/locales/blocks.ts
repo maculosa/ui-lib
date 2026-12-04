@@ -11,8 +11,15 @@ export const zh = {
   registerDesc: '注册区块：表单校验、协议勾选与邮箱验证流程。',
   dashboardDesc: '仪表盘区块：指标卡、图表与列表的组合骨架。',
   previewTitle: '{name} 预览',
+  previewLoading: '预览加载中…',
   openFullExample: '打开完整示例',
   openFullExampleLabel: '打开 {name} 完整示例',
+  demoLoginPending: '登录中…',
+  demoLoginSuccess: '登录成功（演示）：{name}',
+  demoLoginInvalid: '表单校验未通过，请检查输入',
+  demoWechatUnavailable: '演示环境：微信登录尚未接入',
+  demoSignupUnavailable: '演示环境：注册页面尚未提供',
+  demoForgotUnavailable: '演示环境：找回密码页面尚未提供',
 }
 
 export const en = {
@@ -28,6 +35,13 @@ export const en = {
   registerDesc: 'Registration block: form validation, terms checkbox and email verification flow.',
   dashboardDesc: 'Dashboard block: a skeleton combining metric cards, charts and lists.',
   previewTitle: '{name} preview',
+  previewLoading: 'Loading preview…',
   openFullExample: 'Open full example',
   openFullExampleLabel: 'Open the full {name} example',
+  demoLoginPending: 'Signing in…',
+  demoLoginSuccess: 'Signed in (demo): {name}',
+  demoLoginInvalid: 'Validation failed, please check your input',
+  demoWechatUnavailable: 'Demo only: WeChat login is not connected yet',
+  demoSignupUnavailable: 'Demo only: the sign-up page is not available',
+  demoForgotUnavailable: 'Demo only: the password reset page is not available',
 }

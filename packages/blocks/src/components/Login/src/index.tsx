@@ -11,6 +11,12 @@ export default defineComponent({
 
         const isRightImage = computed(() => imagePosition === 'right')
 
+        const formListeners = {
+            onFinish: (values: Record<string, string>) => emit('finish', values),
+            onError: (error: any) => emit('error', error),
+            onWechatFinish: () => emit('wechatFinish', {}),
+        }
+
         return () => {
             if (slots.default) {
                 if (layout === 'column') {
@@ -118,9 +124,8 @@ export default defineComponent({
                                 {isRightImage.value && <div class='bm-login-logo'>
                                     {slots.logo?.()}
                                 </div>}
-                                <LoginForm {...loginFormProps} shadow={false}
+                                <LoginForm {...loginFormProps} {...formListeners} shadow={false}
                                     radius={false}
-                                    onFinish={(values) => emit('finish', values)}
                                 />
                             </div>
                             <div class='bm-login-column-muted'>
@@ -156,9 +161,8 @@ export default defineComponent({
                             }}
                             >
                                 <div class={['bm-login-card-column-item']}>
-                                    <LoginForm {...loginFormProps} shadow={false}
+                                    <LoginForm {...loginFormProps} {...formListeners} shadow={false}
                                         radius={false}
-                                        onFinish={(values) => emit('finish', values)}
                                     />
                                 </div>
                                 <div class={['bm-login-card-column-muted']}
@@ -187,7 +191,7 @@ export default defineComponent({
                     >
                         <div class={['bm-login-content-stack']}>
                             {slots.logo?.()}
-                            <LoginForm {...loginFormProps} />
+                            <LoginForm {...loginFormProps} {...formListeners} />
                         </div>
                     </div>
                 )
