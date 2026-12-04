@@ -43,6 +43,42 @@ export const router = createRouter({
       ],
     },
     {
+      path: '/examples/blocks/register',
+      component: () => import('@/layouts/blank.vue'),
+      children: [
+        {
+          path: 'simple-register',
+          component: () => import('@/examples/blocks/register/simple-register.vue'),
+        },
+        {
+          path: 'simple-bg-register',
+          component: () => import('@/examples/blocks/register/simple-bg-register.vue'),
+        },
+        {
+          path: 'card-register',
+          component: () => import('@/examples/blocks/register/card-register.vue'),
+        },
+        {
+          path: 'slot-register',
+          component: () => import('@/examples/blocks/register/slot-register.vue'),
+        },
+        {
+          path: 'two-column-register',
+          component: () => import('@/examples/blocks/register/two-column-register.vue'),
+        },
+      ],
+    },
+    {
+      path: '/examples/blocks/dashboard',
+      component: () => import('@/layouts/blank.vue'),
+      children: [
+        {
+          path: 'analytics',
+          component: () => import('@/examples/blocks/dashboard/analytics.vue'),
+        },
+      ],
+    },
+    {
       path: '/examples',
       name: 'examples',
       component: () => import('@/pages/examples/index.vue'),
