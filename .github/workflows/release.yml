@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+  # 支持在 Actions 页面手动补跑发布；没有待发布版本时会自动跳过
+  workflow_dispatch:
+
+# 发布过程必须串行，避免两个任务同时 publish 同一版本导致 npm E409
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 
 permissions:
-  contents: write # 推送 version commit 与 git tag
-  pull-requests: write # 创建/更新 Version Packages PR
+  contents: write # 推送 version commit、git tag 与 GitHub Release
 
 jobs:
   release:
@@ -19,6 +25,8 @@ jobs:
         with:
           # changesets 需要完整历史来计算变更
           fetch-depth: 0
+          # 并发排队后始终基于最新 main，避免从旧 SHA 重复生成版本提交
+          ref: main
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4 # 版本按 package.json 的 packageManager 字段
@@ -42,12 +50,56 @@ jobs:
       - name: Run tests
         run: pnpm run test
 
-      - name: Create Release PR / Publish to npm
+      # 根据 Conventional Commits 为缺少 changeset 的包自动生成声明：
+      # feat → minor，fix/perf/refactor/build 等 → patch，破坏性变更 → major。
+      # 已有手写 changeset 的包会跳过，避免覆盖人工指定的版本级别。
+      - name: Generate changesets from commits
+        run: pnpm run changeset:auto
+
+      # changeset status 只在“有包改动但完全没有 changeset”时失败，
+      # 这里直接扫描目录，避免无 changeset 时误入 version 流程。
+      - name: Check pending changesets
+        id: changesets
+        run: |
+          first_changeset=$(find .changeset -maxdepth 1 -type f -name '*.md' ! -name 'README.md' -print -quit 2>/dev/null || true)
+          if [ -n "$first_changeset" ]; then
+            echo "hasChangesets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hasChangesets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Version packages
+        id: version
+        if: steps.changesets.outputs.hasChangesets == 'true'
+        run: |
+          pnpm run version-packages
+          # changeset version 会更新版本号、CHANGELOG 并删除已消费的 changeset。
+          # 只暂存这些发布相关文件，避免把构建生成的 d.ts 等改动混入版本提交。
+          git add -A '.changeset/*.md'
+          git add -A ':(glob)**/package.json' ':(glob)**/CHANGELOG.md'
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 方案 B：不创建 Version Packages PR，直接把版本提交推回 main。
+      # 使用 GITHUB_TOKEN 推送不会再次触发本工作流，因此不会形成循环。
+      - name: Commit and push version packages
+        if: steps.version.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 版本相关文件已在上一步暂存，这里直接提交，避免带入其他生成文件
+          git commit -m "chore(release): version packages"
+          git push origin HEAD:main
+
+      # 无 changeset 时发布尚未发布的版本；发布成功后自动推送 tag 并创建 GitHub Release
+      - name: Publish to npm and create GitHub Release
         uses: changesets/action@v1
         with:
-          version: pnpm run version-packages
           publish: pnpm run release:only # changeset publish --registry=https://registry.npmjs.com/
-          setupGitUser: true
+          createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
