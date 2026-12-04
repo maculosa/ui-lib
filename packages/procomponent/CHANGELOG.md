@@ -1,5 +1,16 @@
 # @banmao/procomponent
 
+## 0.9.1
+
+### Patch Changes
+
+- - fix(ProTable): 打通选中状态并合并 renderCell
+  - fix(LinkDiagram): 修正尺寸单位、导出按钮与日志输出
+  - fix(LoginForm): 按 ProForm 的 columns/submit 契约渲染登录表单
+  - fix(styles): 移除全局 Tailwind 引入，改用 bm: 前缀工具类
+- Updated dependencies
+  - @banmao/draw@0.0.5
+
 ## 0.9.0
 
 ### Minor Changes

@@ -1,5 +1,16 @@
 # @banmao/procomponent
 
+## 0.1.0
+
+### Minor Changes
+
+- - feat(playground): 完善 Blocks 登录示例交互与画廊状态
+
+### Patch Changes
+
+- Updated dependencies
+  - @banmao/draw@0.0.5
+
 ## 0.0.2
 
 ### Patch Changes

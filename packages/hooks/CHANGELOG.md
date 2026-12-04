@@ -1,5 +1,11 @@
 # @banmao/hooks
 
+## 0.0.9
+
+### Patch Changes
+
+- - fix(hooks): 补齐依赖声明、外部化与类型定义
+
 ## 0.0.8
 
 ### Patch Changes

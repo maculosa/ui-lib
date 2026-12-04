@@ -1,5 +1,14 @@
 # site
 
+## 0.0.18
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @banmao/datav@0.1.0
+  - @banmao/procomponent@0.9.1
+
 ## 0.0.17
 
 ### Patch Changes
