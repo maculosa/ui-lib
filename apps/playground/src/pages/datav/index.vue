@@ -96,7 +96,7 @@ const chartTitle = computed(() => ({
   text: state.value.title,
   left: 12,
   top: 8,
-  textStyle: { fontSize: 14, color: '#1c1a15', fontWeight: 600 },
+  textStyle: { fontSize: 14, fontWeight: 600 },
 }))
 
 function reset() {
@@ -535,9 +535,9 @@ const gallery = computed(() => [
   flex: 1;
   min-height: 460px;
   padding: 10px;
-  border: 1px solid #dfdacc;
+  border: 1px solid var(--color-divider);
   border-radius: 14px;
-  background: #fbfaf6;
+  background: var(--color-surface);
   box-shadow: 0 16px 48px var(--color-shadow);
 }
 .stage-note {

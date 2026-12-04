@@ -4,7 +4,7 @@ export const zh = {
     '左侧控制台实时驱动右侧真实 Chart 组件：改类型、调柱宽、换配色，每一次拖动都即时生效。调出满意的组合后，一键导出 PNG。',
   controlDeck: 'CONTROL DECK · 控制台',
   moreCharts: 'MORE CHARTS · 更多图表',
-  stageNote: '图表始终以纸面亮色渲染，导出即所得。',
+  stageNote: '图表随站点主题自动切换亮/暗色，也可用 theme 属性固定；导出即所得。',
 
   chartTitleLabel: '图表标题',
   titlePlaceholder: '输入标题',
@@ -39,7 +39,7 @@ export const zh = {
 
   barLineTitle: '柱状 · 折线 · 散点',
   barLineDesc:
-    'Chart 是通用直角坐标图表：同一份双系列数据，可在柱状、折线、散点之间切换，支持横向布局、柱宽调节与渐变配色。下方控件即时生效，右侧画布固定亮色纸感底，保证两种站点主题下读数一致。',
+    'Chart 是通用直角坐标图表：同一份双系列数据，可在柱状、折线、散点之间切换，支持横向布局、柱宽调节与渐变配色。下方控件即时生效；画布随站点主题自动切换亮/暗色，也可用 theme 属性固定，并默认带一套 grid、字体、坐标轴、tooltip 与色板规范。',
   titleLabel: '标题',
   titleInputPlaceholder: '图表标题',
   horizontalLabel: '横向布局',
@@ -47,7 +47,7 @@ export const zh = {
   seriesColorLabel: '系列颜色',
   gradientColorLabel: '渐变颜色',
   barLineStageNote:
-    '提示：Chart 内部固定使用 ECharts 亮色主题，画布因此保持纸白底；站点切换暗色时图表读数不受影响。',
+    '提示：Chart 默认 theme="auto"，跟随站点 color-scheme 自动切换亮/暗色，并内置 grid、字体、坐标轴、tooltip 与色板默认值；需要固定风格时传入 theme="light" 或 "dark"。',
 
   circleBarTitle: '3D 环形柱状图',
   circleBarDesc:
@@ -82,7 +82,7 @@ export const en = {
     'The control deck on the left drives a real Chart component on the right: switch types, tune bar width, swap palettes — every drag applies instantly. Once you like the combination, export a PNG in one click.',
   controlDeck: 'CONTROL DECK',
   moreCharts: 'MORE CHARTS',
-  stageNote: 'Charts always render on light paper — what you export is what you see.',
+  stageNote: 'Charts follow the site theme automatically, or pin one with the theme prop — what you export is what you see.',
 
   chartTitleLabel: 'Chart title',
   titlePlaceholder: 'Enter a title',
@@ -117,7 +117,7 @@ export const en = {
 
   barLineTitle: 'Bar · Line · Scatter',
   barLineDesc:
-    'Chart is a general-purpose Cartesian chart: one dual-series dataset switches between bar, line and scatter, with horizontal layout, bar-width tuning and gradient palettes. The controls below apply instantly, and the canvas keeps a fixed light paper background so readings stay identical under both site themes.',
+    'Chart is a general-purpose Cartesian chart: one dual-series dataset switches between bar, line and scatter, with horizontal layout, bar-width tuning and gradient palettes. The controls below apply instantly; the canvas follows the site theme, or you can pin light/dark with the theme prop, and ships with default grid, typography, axis, tooltip and palette rules.',
   titleLabel: 'Title',
   titleInputPlaceholder: 'Chart title',
   horizontalLabel: 'Horizontal layout',
@@ -125,7 +125,7 @@ export const en = {
   seriesColorLabel: 'Series colors',
   gradientColorLabel: 'Gradient colors',
   barLineStageNote:
-    'Note: Chart always uses the ECharts light theme internally, so the canvas keeps its paper-white background; switching the site to dark mode does not affect chart readings.',
+    'Note: Chart defaults to theme="auto" and follows the page color-scheme, with built-in defaults for grid, typography, axes, tooltip and palette. Pass theme="light" or "dark" to pin a style.',
 
   circleBarTitle: '3D circle bar chart',
   circleBarDesc:

@@ -1,3 +1,10 @@
+<route lang="yaml">
+meta:
+  layout: default
+  hideToc: true
+</route>
+
+
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { Chart } from '@banmao/datav'
@@ -32,7 +39,7 @@ const originData = [
   { name: 'Fri', value: 3200, visits: 123 },
   { name: 'Sat', value: 3181, visits: 123 },
   { name: 'Sun', value: 2789, visits: 123 },
-].sort((a, b) => a.value - b.value)
+]
 
 function fetchData(): Promise<DataItem[]> {
   return new Promise(resolve => {
@@ -307,9 +314,9 @@ const formData = ref<FormType>({
 
 .chart-paper {
   height: 440px;
-  border: 1px solid #dfdacc;
+  border: 1px solid var(--color-divider);
   border-radius: 14px;
-  background: #fbfaf6;
+  background: var(--color-surface);
   overflow: hidden;
 }
 

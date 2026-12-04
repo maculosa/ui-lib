@@ -1,3 +1,10 @@
+<route lang="yaml">
+meta:
+  layout: default
+  hideToc: true
+</route>
+
+
 <script setup lang="ts">
 import { CircleBar } from '@banmao/datav'
 import { computed } from 'vue'
