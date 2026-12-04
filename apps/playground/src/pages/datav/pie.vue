@@ -7,18 +7,78 @@ meta:
 
 <script setup lang="ts">
 import { Pie, Pie3D } from '@banmao/datav'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { NSkeleton } from 'naive-ui'
 import { t } from '@/locales'
 import DemoSource from '@/components/DemoSource/index.vue'
 import { buildDemoSource, toJs } from '@/utils/source'
+import { fetchDemoData } from '@/utils/demoData'
 
-const data = computed(() => [
-  { name: t('datav.brandXiaomi'), value: 100 },
-  { name: t('datav.brandHuawei'), value: 200 },
-  { name: t('datav.brandApple'), value: 300 },
-  { name: 'OPPO', value: 400 },
-  { name: 'vivo', value: 500 },
-])
+type BrandKey = 'xiaomi' | 'huawei' | 'apple' | 'oppo' | 'vivo'
+
+interface BrandDatum {
+  brand: BrandKey
+  value: number
+}
+
+const seedData: BrandDatum[] = [
+  { brand: 'xiaomi', value: 100 },
+  { brand: 'huawei', value: 200 },
+  { brand: 'apple', value: 300 },
+  { brand: 'oppo', value: 400 },
+  { brand: 'vivo', value: 500 },
+]
+
+const brandNameMap = computed<Record<BrandKey, string>>(() => ({
+  xiaomi: t('datav.brandXiaomi'),
+  huawei: t('datav.brandHuawei'),
+  apple: t('datav.brandApple'),
+  oppo: 'OPPO',
+  vivo: 'vivo',
+}))
+
+const rawData = ref<BrandDatum[]>([])
+const loading = ref(true)
+
+const data = computed(() =>
+  rawData.value.map(item => ({
+    name: brandNameMap.value[item.brand],
+    value: item.value,
+  })),
+)
+
+onMounted(async () => {
+  try {
+    rawData.value = await fetchDemoData(() => seedData.map(item => ({ ...item })))
+  } catch (error) {
+    console.error(error)
+  } finally {
+    loading.value = false
+  }
+})
+
+const dataSourceSnippet = `const brandNames = computed(() => ({
+  xiaomi: t('datav.brandXiaomi'),
+  huawei: t('datav.brandHuawei'),
+  apple: t('datav.brandApple'),
+  oppo: 'OPPO',
+  vivo: 'vivo',
+}))
+
+const rawData = ref([])
+const loading = ref(true)
+
+const data = computed(() =>
+  rawData.value.map(item => ({
+    name: brandNames.value[item.brand],
+    value: item.value,
+  })),
+)
+
+onMounted(async () => {
+  rawData.value = await fetchDemoData(() => ${toJs(seedData)})
+  loading.value = false
+})`
 
 const variants = computed(() => [
   { key: 'pie', label: t('datav.pieVariantBasic'), note: 'PIE · INSIDE LABEL' },
@@ -93,8 +153,15 @@ function buildPieSource(key: string) {
 
   return buildDemoSource({
     component,
-    constants: `const data = ${toJs(data.value)}`,
-    props: [':data="data"', ...props[key]],
+    imports: [
+      `import { computed, onMounted, ref } from 'vue'`,
+      `import { NSkeleton } from 'naive-ui'`,
+      `import { t } from '@/locales'`,
+      `import { fetchDemoData } from '@/utils/demoData'`,
+    ],
+    constants: dataSourceSnippet,
+    before: ['<NSkeleton v-if="loading" height="300px" :sharp="false" />'],
+    props: ['v-else', ':data="data"', ...props[key]],
   })
 }
 </script>
@@ -112,76 +179,79 @@ function buildPieSource(key: string) {
     <div class="pie-grid">
       <figure v-for="v in variants" :key="v.key" class="pie-card bm-corner-marks">
         <div class="chart-paper">
-          <Pie
-            v-if="v.key === 'pie'"
-            :title="{ text: 'Pie' }"
-            :data="data"
-            :legend="{ show: false }"
-            label
-            label-position="inside"
-          />
-          <Pie
-            v-else-if="v.key === 'doughnut'"
-            :title="{ text: 'Doughnut Pie' }"
-            :data="data"
-            :legend="{ show: false }"
-            type="doughnut"
-            label-position="center"
-          />
-          <Pie
-            v-else-if="v.key === 'corner'"
-            :title="{ text: 'Rounded Doughnut' }"
-            :data="data"
-            :legend="{ show: false }"
-            type="doughnut"
-            corner
-            label
-          />
-          <Pie
-            v-else-if="v.key === 'half'"
-            :title="{ text: 'Half Doughnut' }"
-            :data="data"
-            :legend="{ top: 'bottom' }"
-            type="doughnut"
-            corner
-            half
-            label
-            label-position="inside"
-          />
-          <Pie
-            v-else-if="v.key === 'rose-doughnut'"
-            :title="{ text: 'Rose Doughnut' }"
-            :data="data"
-            :legend="{ top: 'bottom' }"
-            type="doughnut"
-            min-radius="5%"
-            max-radius="50%"
-            :pad-angle="1"
-            rose
-            corner
-            label
-            label-position="outside"
-          />
-          <Pie
-            v-else-if="v.key === 'rose'"
-            :title="{ text: 'Rose Pie' }"
-            :data="data"
-            :legend="{ top: 'bottom' }"
-            type="pie"
-            rose
-            label
-            label-position="outside"
-          />
-          <Pie3D
-            v-else
-            :title="{ text: 'Pie 3D' }"
-            :data="data"
-            :legend="{ top: 'bottom' }"
-            type="pie"
-            rose
-            label
-            label-position="outside"
-          />
+          <NSkeleton v-if="loading" height="100%" :sharp="false" />
+          <template v-else>
+            <Pie
+              v-if="v.key === 'pie'"
+              :title="{ text: 'Pie' }"
+              :data="data"
+              :legend="{ show: false }"
+              label
+              label-position="inside"
+            />
+            <Pie
+              v-else-if="v.key === 'doughnut'"
+              :title="{ text: 'Doughnut Pie' }"
+              :data="data"
+              :legend="{ show: false }"
+              type="doughnut"
+              label-position="center"
+            />
+            <Pie
+              v-else-if="v.key === 'corner'"
+              :title="{ text: 'Rounded Doughnut' }"
+              :data="data"
+              :legend="{ show: false }"
+              type="doughnut"
+              corner
+              label
+            />
+            <Pie
+              v-else-if="v.key === 'half'"
+              :title="{ text: 'Half Doughnut' }"
+              :data="data"
+              :legend="{ top: 'bottom' }"
+              type="doughnut"
+              corner
+              half
+              label
+              label-position="inside"
+            />
+            <Pie
+              v-else-if="v.key === 'rose-doughnut'"
+              :title="{ text: 'Rose Doughnut' }"
+              :data="data"
+              :legend="{ top: 'bottom' }"
+              type="doughnut"
+              min-radius="5%"
+              max-radius="50%"
+              :pad-angle="1"
+              rose
+              corner
+              label
+              label-position="outside"
+            />
+            <Pie
+              v-else-if="v.key === 'rose'"
+              :title="{ text: 'Rose Pie' }"
+              :data="data"
+              :legend="{ top: 'bottom' }"
+              type="pie"
+              rose
+              label
+              label-position="outside"
+            />
+            <Pie3D
+              v-else
+              :title="{ text: 'Pie 3D' }"
+              :data="data"
+              :legend="{ top: 'bottom' }"
+              type="pie"
+              rose
+              label
+              label-position="outside"
+            />
+          </template>
         </div>
         <figcaption class="pie-caption">
           <div class="pie-caption-main">

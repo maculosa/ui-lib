@@ -6,24 +6,92 @@ meta:
 
 <script setup lang="ts">
 import { CubeBar } from '@banmao/datav'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { NSkeleton } from 'naive-ui'
 import { t } from '@/locales'
 import DemoSource from '@/components/DemoSource/index.vue'
 import { buildDemoSource, toJs } from '@/utils/source'
+import { fetchDemoData } from '@/utils/demoData'
 
-const data = computed(() => [
-  { name: t('datav.brandXiaomi'), value: 100 },
-  { name: t('datav.brandHuawei'), value: 200 },
-  { name: t('datav.brandApple'), value: 300 },
-  { name: 'OPPO', value: 400 },
-  { name: 'vivo', value: 500 },
-])
+type BrandKey = 'xiaomi' | 'huawei' | 'apple' | 'oppo' | 'vivo'
+
+interface BrandDatum {
+  brand: BrandKey
+  value: number
+}
+
+const seedData: BrandDatum[] = [
+  { brand: 'xiaomi', value: 100 },
+  { brand: 'huawei', value: 200 },
+  { brand: 'apple', value: 300 },
+  { brand: 'oppo', value: 400 },
+  { brand: 'vivo', value: 500 },
+]
+
+const brandNameMap = computed<Record<BrandKey, string>>(() => ({
+  xiaomi: t('datav.brandXiaomi'),
+  huawei: t('datav.brandHuawei'),
+  apple: t('datav.brandApple'),
+  oppo: 'OPPO',
+  vivo: 'vivo',
+}))
+
+const rawData = ref<BrandDatum[]>([])
+const loading = ref(true)
+
+const data = computed(() =>
+  rawData.value.map(item => ({
+    name: brandNameMap.value[item.brand],
+    value: item.value,
+  })),
+)
+
+onMounted(async () => {
+  try {
+    rawData.value = await fetchDemoData(() => seedData.map(item => ({ ...item })))
+  } catch (error) {
+    console.error(error)
+  } finally {
+    loading.value = false
+  }
+})
+
+const dataSourceSnippet = `const brandNames = computed(() => ({
+  xiaomi: t('datav.brandXiaomi'),
+  huawei: t('datav.brandHuawei'),
+  apple: t('datav.brandApple'),
+  oppo: 'OPPO',
+  vivo: 'vivo',
+}))
+
+const rawData = ref([])
+const loading = ref(true)
+
+const data = computed(() =>
+  rawData.value.map(item => ({
+    name: brandNames.value[item.brand],
+    value: item.value,
+  })),
+)
+
+onMounted(async () => {
+  rawData.value = await fetchDemoData(() => ${toJs(seedData)})
+  loading.value = false
+})`
 
 const chartSource = computed(() =>
   buildDemoSource({
     component: 'CubeBar',
-    constants: `const data = ${toJs(data.value)}`,
+    imports: [
+      `import { computed, onMounted, ref } from 'vue'`,
+      `import { NSkeleton } from 'naive-ui'`,
+      `import { t } from '@/locales'`,
+      `import { fetchDemoData } from '@/utils/demoData'`,
+    ],
+    constants: dataSourceSnippet,
+    before: ['<NSkeleton v-if="loading" height="560px" :sharp="false" />'],
     props: [
+      'v-else',
       ':title="{ text: \'3D Cube Bar\' }"',
       ':data="data"',
       ':legend="{ show: false }"',
@@ -50,7 +118,9 @@ const chartSource = computed(() =>
         <span class="bm-mono-label chart-readout">CANVAS · {{ data.length }} SERIES</span>
       </div>
       <div class="chart-paper">
+        <NSkeleton v-if="loading" height="100%" :sharp="false" />
         <CubeBar
+          v-else
           :title="{ text: '3D Cube Bar' }"
           :data="data"
           :legend="{ show: false }"

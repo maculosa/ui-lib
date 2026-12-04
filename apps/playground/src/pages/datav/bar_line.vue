@@ -11,13 +11,14 @@ import { Chart } from '@banmao/datav'
 import { t } from '@/locales'
 import DemoSource from '@/components/DemoSource/index.vue'
 import { buildDemoSource, toJs } from '@/utils/source'
+import { fetchDemoData } from '@/utils/demoData'
 import {
   NColorPicker,
   NForm,
   NFormItemGi,
   NGrid,
   NInput,
-  NSpin,
+  NSkeleton,
   NSlider,
   NSwitch,
   NRadioGroup,
@@ -30,10 +31,7 @@ interface DataItem {
   visits: number
 }
 
-const data = ref<DataItem[]>([])
-const loading = ref<boolean>(false)
-
-const originData = [
+const originData: DataItem[] = [
   { name: 'Mon', value: 1548, visits: 234 },
   { name: 'Tue', value: 2125, visits: 345 },
   { name: 'Wed', value: 1520, visits: 124 },
@@ -43,18 +41,12 @@ const originData = [
   { name: 'Sun', value: 2789, visits: 123 },
 ]
 
-function fetchData(): Promise<DataItem[]> {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve(originData)
-    }, 300)
-  })
-}
+const data = ref<DataItem[]>([])
+const loading = ref<boolean>(true)
 
 onMounted(async () => {
   try {
-    loading.value = true
-    data.value = await fetchData()
+    data.value = await fetchDemoData(() => originData.map(item => ({ ...item })))
   } catch (error) {
     console.error(error)
   } finally {
@@ -106,12 +98,26 @@ const chartSeries = computed(() => [
 const chartSource = computed(() =>
   buildDemoSource({
     component: 'Chart',
-    constants: `const chartTitle = ${toJs({ text: formData.value.title })}
+    imports: [
+      `import { onMounted, ref } from 'vue'`,
+      `import { NSkeleton } from 'naive-ui'`,
+      `import { fetchDemoData } from '@/utils/demoData'`,
+    ],
+    constants: `const loading = ref(true)
 
-const seriesType = ${toJs(chartSeries.value)}
+const data = ref([])
 
-const data = ${toJs(data.value)}`,
+onMounted(async () => {
+  data.value = await fetchDemoData(() => ${toJs(originData)})
+  loading.value = false
+})
+
+const chartTitle = ${toJs({ text: formData.value.title })}
+
+const seriesType = ${toJs(chartSeries.value)}`,
+    before: ['<NSkeleton v-if="loading" height="440px" :sharp="false" />'],
     props: [
+      'v-else',
       'theme="auto"',
       ':title="chartTitle"',
       ':legend="{ top: 8, right: 12 }"',
@@ -216,20 +222,20 @@ const data = ${toJs(data.value)}`,
             {{ formData.isGradient ? 'GRADIENT' : 'SOLID' }}
           </span>
         </div>
-        <n-spin :show="loading">
-          <div class="chart-paper">
-            <Chart
-              :title="{ text: formData.title }"
-              :legend="{ top: 8, right: 12 }"
-              triggerType="axis"
-              :barWidth="formData.barWidth"
-              :xAxis="chartXAxis"
-              :yAxis="chartYAxis"
-              :seriesType="chartSeries"
-              :data="data"
-            />
-          </div>
-        </n-spin>
+        <div class="chart-paper">
+          <NSkeleton v-if="loading" height="100%" :sharp="false" />
+          <Chart
+            v-else
+            :title="{ text: formData.title }"
+            :legend="{ top: 8, right: 12 }"
+            triggerType="axis"
+            :barWidth="formData.barWidth"
+            :xAxis="chartXAxis"
+            :yAxis="chartYAxis"
+            :seriesType="chartSeries"
+            :data="data"
+          />
+        </div>
         <p class="stage-note">
           {{ t('datav.barLineStageNote') }}
         </p>
