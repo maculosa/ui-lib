@@ -7,22 +7,38 @@ export function toJs(value: unknown): string {
 
 interface DemoSourceOptions {
   component: string
+  /** Extra import statements placed after the component import. */
+  imports?: string[]
   /** JavaScript declarations placed in <script setup>. */
   constants: string
   /** One line per prop inside the template. */
   props: string[]
+  /** Markup lines rendered before the component, e.g. a loading skeleton. */
+  before?: string[]
 }
 
-export function buildDemoSource({ component, constants, props }: DemoSourceOptions): string {
+export function buildDemoSource({
+  component,
+  imports = [],
+  constants,
+  props,
+  before = [],
+}: DemoSourceOptions): string {
+  const importLines = [`import { ${component} } from '@banmao/datav'`, ...imports].join('\n')
+  const templateLines = [
+    ...before.map(line => `  ${line}`),
+    `  <${component}`,
+    ...props.map(line => `    ${line}`),
+    '  />',
+  ].join('\n')
+
   return `<script setup lang="ts">
-import { ${component} } from '@banmao/datav'
+${importLines}
 
 ${constants}
 ${SCRIPT_CLOSE}
 
 <template>
-  <${component}
-${props.map(line => `    ${line}`).join('\n')}
-  />
+${templateLines}
 </template>`
 }

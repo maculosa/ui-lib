@@ -5,12 +5,13 @@ meta:
 </route>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Chart } from '@banmao/datav'
-import { NColorPicker, NInput, NSlider, useMessage } from 'naive-ui'
+import { NColorPicker, NInput, NSkeleton, NSlider, useMessage } from 'naive-ui'
 import { locale, t } from '@/locales'
 import DemoSource from '@/components/DemoSource/index.vue'
 import { buildDemoSource, toJs } from '@/utils/source'
+import { fetchDemoData } from '@/utils/demoData'
 
 interface DataItem {
   name: string
@@ -48,9 +49,23 @@ function initialState() {
 }
 
 const state = ref(initialState())
-const data = ref<DataItem[]>(seedData.map(item => ({ ...item })))
+const data = ref<DataItem[]>([])
+const loading = ref(true)
 const stageRef = ref<HTMLElement | null>(null)
 const titleEdited = ref(false)
+
+async function loadData() {
+  loading.value = true
+  try {
+    data.value = await fetchDemoData(() => seedData.map(item => ({ ...item })))
+  } catch (error) {
+    console.error(error)
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(loadData)
 
 const titleModel = computed({
   get: () => state.value.title,
@@ -104,12 +119,26 @@ const chartTitle = computed(() => ({
 const chartSource = computed(() =>
   buildDemoSource({
     component: 'Chart',
-    constants: `const chartTitle = ${toJs(chartTitle.value)}
+    imports: [
+      `import { onMounted, ref } from 'vue'`,
+      `import { NSkeleton } from 'naive-ui'`,
+      `import { fetchDemoData } from '@/utils/demoData'`,
+    ],
+    constants: `const loading = ref(true)
 
-const seriesType = ${toJs(seriesType.value)}
+const data = ref([])
 
-const data = ${toJs(data.value)}`,
+onMounted(async () => {
+  data.value = await fetchDemoData(() => ${toJs(data.value)})
+  loading.value = false
+})
+
+const chartTitle = ${toJs(chartTitle.value)}
+
+const seriesType = ${toJs(seriesType.value)}`,
+    before: ['<NSkeleton v-if="loading" height="460px" :sharp="false" />'],
     props: [
+      'v-else',
       'theme="auto"',
       ':title="chartTitle"',
       `:legend="{ show: ${state.value.legend}, top: 8, right: 12 }"`,
@@ -125,8 +154,8 @@ const data = ${toJs(data.value)}`,
 
 function reset() {
   state.value = initialState()
-  data.value = seedData.map(item => ({ ...item }))
   titleEdited.value = false
+  loadData()
   message.success(t('datav.resetSuccess'))
 }
 
@@ -309,7 +338,9 @@ const gallery = computed(() => [
           </span>
         </div>
         <div ref="stageRef" class="chart-paper">
+          <NSkeleton v-if="loading" height="100%" :sharp="false" />
           <Chart
+            v-else
             :title="chartTitle"
             :legend="legend"
             trigger-type="axis"
