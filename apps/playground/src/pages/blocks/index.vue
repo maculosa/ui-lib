@@ -4,7 +4,7 @@ meta:
 </route>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { t } from '@/locales'
 
 interface BlockItem {
@@ -61,6 +61,15 @@ const blocks: BlockItem[] = [
 /** 预览按 1920×1080 的标准桌面视口渲染，再整体缩放到卡片宽度 */
 const PREVIEW_WIDTH = 1920
 const gridRef = ref<HTMLElement | null>(null)
+const loadedUrls = reactive(new Set<string>())
+
+function markLoaded(url: string | undefined) {
+  if (url) loadedUrls.add(url)
+}
+
+function isLoaded(url: string | undefined) {
+  return !!url && loadedUrls.has(url)
+}
 
 function scaleThumbs() {
   gridRef.value?.querySelectorAll<HTMLElement>('.block-thumb').forEach((thumb) => {
@@ -101,7 +110,24 @@ onBeforeUnmount(() => {
         :style="{ animationDelay: `${Math.min(index, 8) * 0.05}s` }"
       >
         <div v-if="block.url" class="block-thumb">
-          <iframe :src="block.url" :title="t('blocks.previewTitle', { name: block.name })" loading="lazy" tabindex="-1" />
+          <iframe
+            :src="block.url"
+            :title="t('blocks.previewTitle', { name: block.name })"
+            loading="lazy"
+            tabindex="-1"
+            :class="{ 'is-loaded': isLoaded(block.url) }"
+            @load="markLoaded(block.url)"
+          />
+          <div v-if="!isLoaded(block.url)" class="block-thumb-loading" role="status">
+            <div class="block-thumb-loading-card" aria-hidden="true">
+              <span class="block-thumb-loading-title" />
+              <span class="block-thumb-loading-line" />
+              <span class="block-thumb-loading-line" />
+              <span class="block-thumb-loading-line is-short" />
+              <span class="block-thumb-loading-button" />
+            </div>
+            <span class="block-thumb-loading-text">{{ t('blocks.previewLoading') }}</span>
+          </div>
           <a :href="block.url" target="_blank" class="block-thumb-overlay" :aria-label="t('blocks.openFullExampleLabel', { name: block.name })">
             <span>
               {{ t('blocks.openFullExample') }}
@@ -209,6 +235,74 @@ onBeforeUnmount(() => {
   border: 0;
   transform-origin: top left;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.block-thumb iframe.is-loaded {
+  opacity: 1;
+}
+.block-thumb-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--color-background-secondary);
+}
+.block-thumb-loading-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 166px;
+  padding: 18px 16px;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: 0 12px 30px var(--color-shadow);
+}
+.block-thumb-loading-title,
+.block-thumb-loading-line,
+.block-thumb-loading-button {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-fill) 25%,
+    color-mix(in srgb, var(--color-fill) 40%, var(--color-divider)) 50%,
+    var(--color-fill) 75%
+  );
+  background-size: 200% 100%;
+  animation: block-thumb-shimmer 1.4s ease-in-out infinite;
+}
+.block-thumb-loading-title {
+  width: 62%;
+  height: 12px;
+  margin-bottom: 4px;
+}
+.block-thumb-loading-line.is-short {
+  width: 58%;
+}
+.block-thumb-loading-button {
+  height: 24px;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+.block-thumb-loading-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--color-foreground-tertiary);
+}
+@keyframes block-thumb-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 .block-thumb.is-empty {
   display: flex;
@@ -234,6 +328,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 .block-card:hover .block-thumb-overlay,
+.block-card:focus-within .block-thumb-overlay,
 .block-thumb-overlay:focus-visible {
   opacity: 1;
 }
@@ -284,6 +379,16 @@ onBeforeUnmount(() => {
 @media (max-width: 900px) {
   .blocks-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .block-thumb-overlay {
+    opacity: 1;
+    background: none;
+  }
+  .block-thumb-overlay span {
+    box-shadow: 0 4px 16px var(--color-shadow);
   }
 }
 </style>

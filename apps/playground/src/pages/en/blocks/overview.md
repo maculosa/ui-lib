@@ -1,96 +1,62 @@
 ---
 title: Overview
-desc: ProComponent is an advance component library for Vue 3 by Naive UI.
+desc: Blocks are ready-to-use page-level compositions. Login is available today.
 ---
 
-# ProComponent Introduction
+# Blocks introduction
 
-ProComponent is an advanced component library built on Naive UI. It focuses on mid- and back-office application scenarios and aims to provide a more efficient development experience.
+Blocks sit between basic components and complete pages. Each block bundles layout, forms, validation and interaction feedback into a page-level composition that can be dropped straight into an application's router. Blocks are built on Naive UI and `@banmao/blocks`, and inherit the site's theme and dark mode.
 
-## Core Features
+## Available blocks
 
-- 🚀 **Ready out of the box** - Built on Naive UI, offering a higher level of abstraction
-- 📦 **TypeScript support** - Complete type definitions with reliable type inference
-- 🎨 **Theme customization** - Inherits the Naive UI theme system and supports deep customization
-- 🔌 **Plugin-based design** - A flexible extension mechanism that lets you bring in features on demand
+### Login
 
-## Component List
+Five runnable login page examples cover three layouts (`simple` / `column` / `card`) and a custom form slot:
 
-### ProTable
+- Form validation, submit and result feedback
+- Remember me, forgot password and sign-up entries
+- Third-party login button (demo placeholder)
+- Full-bleed background, split card and two-column variants
 
-A high-performance table component with the following features:
+Preview every example in the [block gallery](/blocks), and see interaction details plus integration code in the [Login docs](/blocks/login).
 
-- Automatic requests and data loading
-- Column configuration persistence
-- Custom column settings
-- Bulk actions
-- Inline editing
-- Tree data display
+### Register (planned)
 
-### ProDescriptions
+Will include form validation, a terms checkbox and an email verification flow.
 
-An advanced descriptions component for data display:
+### Dashboard (planned)
 
-- Multiple layout options
-- Responsive design
-- Edit mode support
-- Data linkage
+Will include a skeleton combining metric cards, charts and lists.
 
-### ProText
-
-A text display component that solves common text display problems:
-
-- Automatic ellipsis with hover tooltip
-- One-click copy
-- Text types
-- Accessible copy button
-
-### Watermark
-
-A watermark component that protects sensitive information:
-
-- Custom text and images
-- Tamper-proof mechanism
-- Global configuration
-
-### NaiveProvider
-
-A global configuration provider:
-
-- Unified theme management
-- Internationalization configuration
-- Default prop configuration for components
-
-## Pain Points Solved
-
-1. **Development efficiency**
-   - Less repetitive code to write
-   - A unified development paradigm
-   - Fast implementation of common business scenarios
-
-2. **Data handling complexity**
-   - Simplified data requesting and processing
-   - Unified data format conversion
-   - Flexible data presentation
-
-3. **User experience consistency**
-   - Unified interaction patterns
-   - Consistent visual style
-   - Responsive adaptation
-
-4. **High maintenance cost**
-   - Centralized component configuration
-   - Improved code reuse
-   - Easier team collaboration
-
-## Quick Start
+## Usage
 
 ```bash
-# Install dependencies
-npm install @banmao/procomponent
+pnpm add @banmao/blocks
 ```
+
+```vue
+<script setup lang="ts">
+import { Login } from '@banmao/blocks'
+
+const handleFinish = (values: Record<string, string>) => {
+  // Call your real login API here
+  console.log(values)
+}
+</script>
+
+<template>
+  <Login title="Welcome back" sub-title="Login to your account" @finish="handleFinish" />
+</template>
+```
+
+## Design principles
+
+- Real interactions: submit, navigation and feedback in the examples all respond, with no dead buttons
+- Consistent theming: colors, radii and dark mode follow the site configuration
+- Responsive: layouts collapse to a single column on narrow screens
+- Extensible: beyond the default form, the default slot can take over the entire form area
 
 <route lang="yaml">
 meta:
-   layout: default
+  layout: default
 </route>

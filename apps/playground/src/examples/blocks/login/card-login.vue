@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { NSpin } from 'naive-ui'
 import { Login } from '@banmao/blocks'
 import type { LoginProps } from '@banmao/blocks'
+import { useDemoLogin } from './useDemoLogin'
 import Logo from './logo.vue'
 
 const loginProps: LoginProps = {
@@ -24,23 +26,29 @@ const loginProps: LoginProps = {
   ],
 }
 
-const handleLogin = (data: any) => {
-  console.log(data)
-}
-
-const handleError = (errors: any) => {
-  console.log(errors)
-}
-
-const handleCaptcha = () => {
-  console.error('fetch captcha')
-}
+const { loading, pendingText, handleFinish, handleError, handleWechatFinish, handleDemoLink } =
+  useDemoLogin()
 </script>
 
 <template>
-  <Login v-bind="loginProps" @finish="handleLogin" @error="handleError" @captcha="handleCaptcha">
-    <template #logo>
-      <Logo />
-    </template>
-  </Login>
+  <div class="login-demo" @click.capture="handleDemoLink">
+    <NSpin :show="loading" :description="pendingText" size="large">
+      <Login
+        v-bind="loginProps"
+        @finish="handleFinish"
+        @error="handleError"
+        @wechat-finish="handleWechatFinish"
+      >
+        <template #logo>
+          <Logo />
+        </template>
+      </Login>
+    </NSpin>
+  </div>
 </template>
+
+<style scoped>
+.login-demo {
+  min-height: 100svh;
+}
+</style>

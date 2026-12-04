@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Login } from '@banmao/blocks'
 import type { LoginProps } from '@banmao/blocks'
+import { useDemoLogin } from './useDemoLogin'
 import Logo from './logo.vue'
 import LoginForm from './LoginForm.vue'
 
@@ -15,24 +16,22 @@ const loginProps: LoginProps = {
   imagePosition: 'left',
 }
 
-const handleLogin = (data: any) => {
-  console.log(data)
-}
-
-const handleError = (errors: any) => {
-  console.log(errors)
-}
-
-const handleCaptcha = () => {
-  console.error('fetch captcha')
-}
+const { handleDemoLink } = useDemoLogin()
 </script>
 
 <template>
-  <Login v-bind="loginProps" @finish="handleLogin" @error="handleError" @captcha="handleCaptcha">
-    <template #logo>
-      <Logo />
-    </template>
-    <LoginForm />
-  </Login>
+  <div class="login-demo" @click.capture="handleDemoLink">
+    <Login v-bind="loginProps">
+      <template #logo>
+        <Logo />
+      </template>
+      <LoginForm />
+    </Login>
+  </div>
 </template>
+
+<style scoped>
+.login-demo {
+  min-height: 100svh;
+}
+</style>
