@@ -9,6 +9,8 @@ meta:
 import { Pie, Pie3D } from '@banmao/datav'
 import { computed } from 'vue'
 import { t } from '@/locales'
+import DemoSource from '@/components/DemoSource/index.vue'
+import { buildDemoSource, toJs } from '@/utils/source'
 
 const data = computed(() => [
   { name: t('datav.brandXiaomi'), value: 100 },
@@ -26,7 +28,75 @@ const variants = computed(() => [
   { key: 'rose-doughnut', label: t('datav.pieVariantRoseDoughnut'), note: 'ROSE · PAD ANGLE' },
   { key: 'rose', label: t('datav.pieVariantRose'), note: 'ROSE PIE · OUTSIDE' },
   { key: '3d', label: t('datav.pieVariant3d'), note: 'PIE 3D · WEBGL' },
-])
+].map(item => ({ ...item, code: buildPieSource(item.key) })))
+
+function buildPieSource(key: string) {
+  const component = key === '3d' ? 'Pie3D' : 'Pie'
+  const props: Record<string, string[]> = {
+    pie: [
+      `:title="{ text: 'Pie' }"`,
+      ':legend="{ show: false }"',
+      'label',
+      'label-position="inside"',
+    ],
+    doughnut: [
+      `:title="{ text: 'Doughnut Pie' }"`,
+      ':legend="{ show: false }"',
+      'type="doughnut"',
+      'label-position="center"',
+    ],
+    corner: [
+      `:title="{ text: 'Rounded Doughnut' }"`,
+      ':legend="{ show: false }"',
+      'type="doughnut"',
+      'corner',
+      'label',
+    ],
+    half: [
+      `:title="{ text: 'Half Doughnut' }"`,
+      `:legend="{ top: 'bottom' }"`,
+      'type="doughnut"',
+      'corner',
+      'half',
+      'label',
+      'label-position="inside"',
+    ],
+    'rose-doughnut': [
+      `:title="{ text: 'Rose Doughnut' }"`,
+      `:legend="{ top: 'bottom' }"`,
+      'type="doughnut"',
+      'min-radius="5%"',
+      'max-radius="50%"',
+      ':pad-angle="1"',
+      'rose',
+      'corner',
+      'label',
+      'label-position="outside"',
+    ],
+    rose: [
+      `:title="{ text: 'Rose Pie' }"`,
+      `:legend="{ top: 'bottom' }"`,
+      'type="pie"',
+      'rose',
+      'label',
+      'label-position="outside"',
+    ],
+    '3d': [
+      `:title="{ text: 'Pie 3D' }"`,
+      `:legend="{ top: 'bottom' }"`,
+      'type="pie"',
+      'rose',
+      'label',
+      'label-position="outside"',
+    ],
+  }
+
+  return buildDemoSource({
+    component,
+    constants: `const data = ${toJs(data.value)}`,
+    props: [':data="data"', ...props[key]],
+  })
+}
 </script>
 
 <template>
@@ -114,8 +184,11 @@ const variants = computed(() => [
           />
         </div>
         <figcaption class="pie-caption">
-          <span class="pie-name">{{ v.label }}</span>
-          <span class="bm-mono-label pie-note">{{ v.note }}</span>
+          <div class="pie-caption-main">
+            <span class="pie-name">{{ v.label }}</span>
+            <span class="bm-mono-label pie-note">{{ v.note }}</span>
+          </div>
+          <DemoSource :code="v.code" />
         </figcaption>
       </figure>
     </div>
@@ -172,6 +245,7 @@ const variants = computed(() => [
   transform: translateY(-2px);
 }
 
+/* Pie / Pie3D force ECharts light theme, keep a light stage in both modes */
 .chart-paper {
   height: 300px;
   background: #fbfaf6;
@@ -180,10 +254,16 @@ const variants = computed(() => [
 
 .pie-caption {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 16px 16px;
+}
+
+.pie-caption-main {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 16px;
 }
 
 .pie-name {

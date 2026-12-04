@@ -89,6 +89,8 @@ export default {
     installCopied: '安装命令已复制',
     showCode: '显示代码',
     hideCode: '收起代码',
+    viewSource: '查看示例源码',
+    hideSource: '收起示例源码',
     resetDemo: '重置示例',
     codeCopied: '代码已复制',
     demoCopied: '示例代码已复制',

@@ -9,6 +9,8 @@ import { computed, ref, watch } from 'vue'
 import { Chart } from '@banmao/datav'
 import { NColorPicker, NInput, NSlider, useMessage } from 'naive-ui'
 import { locale, t } from '@/locales'
+import DemoSource from '@/components/DemoSource/index.vue'
+import { buildDemoSource, toJs } from '@/utils/source'
 
 interface DataItem {
   name: string
@@ -98,6 +100,28 @@ const chartTitle = computed(() => ({
   top: 8,
   textStyle: { fontSize: 14, fontWeight: 600 },
 }))
+
+const chartSource = computed(() =>
+  buildDemoSource({
+    component: 'Chart',
+    constants: `const chartTitle = ${toJs(chartTitle.value)}
+
+const seriesType = ${toJs(seriesType.value)}
+
+const data = ${toJs(data.value)}`,
+    props: [
+      'theme="auto"',
+      ':title="chartTitle"',
+      `:legend="{ show: ${state.value.legend}, top: 8, right: 12 }"`,
+      'trigger-type="axis"',
+      `:bar-width="${state.value.barWidth}"`,
+      `:x-axis="{ type: '${xAxis.value.type}' }"`,
+      `:y-axis="{ type: '${yAxis.value.type}' }"`,
+      ':series-type="seriesType"',
+      ':data="data"',
+    ],
+  }),
+)
 
 function reset() {
   state.value = initialState()
@@ -297,6 +321,7 @@ const gallery = computed(() => [
           />
         </div>
         <p class="stage-note bm-mono-label">{{ t('datav.stageNote') }}</p>
+        <DemoSource :code="chartSource" />
       </div>
     </div>
 

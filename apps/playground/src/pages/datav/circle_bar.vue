@@ -9,6 +9,8 @@ meta:
 import { CircleBar } from '@banmao/datav'
 import { computed } from 'vue'
 import { t } from '@/locales'
+import DemoSource from '@/components/DemoSource/index.vue'
+import { buildDemoSource, toJs } from '@/utils/source'
 
 const data = computed(() => [
   { name: t('datav.brandXiaomi'), value: 100 },
@@ -17,6 +19,20 @@ const data = computed(() => [
   { name: 'OPPO', value: 400 },
   { name: 'vivo', value: 500 },
 ])
+
+const chartSource = computed(() =>
+  buildDemoSource({
+    component: 'CircleBar',
+    constants: `const data = ${toJs(data.value)}`,
+    props: [
+      ':title="{ text: \'3D Circle Bar\' }"',
+      ':data="data"',
+      ':legend="{ show: false }"',
+      ':x-axis="{ type: \'category\' }"',
+      ':y-axis="{ type: \'value\' }"',
+    ],
+  }),
+)
 </script>
 
 <template>
@@ -44,7 +60,8 @@ const data = computed(() => [
         />
       </div>
       <figcaption class="chart-note">
-        {{ t('datav.circleBarNote') }}
+        <p class="chart-note-text">{{ t('datav.circleBarNote') }}</p>
+        <DemoSource :code="chartSource" />
       </figcaption>
     </figure>
   </div>
@@ -101,17 +118,22 @@ const data = computed(() => [
   color: var(--color-primary);
 }
 
+/* CircleBar forces ECharts light theme, keep a light stage in both modes */
 .chart-paper {
   height: 560px;
   background: #fbfaf6;
 }
 
 .chart-note {
-  padding: 12px 16px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.chart-note-text {
+  margin: 0;
   font-size: 12.5px;
   line-height: 1.7;
   color: var(--color-foreground-tertiary);
-  border-top: 1px solid var(--color-divider);
 }
 
 @media (max-width: 640px) {

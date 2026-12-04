@@ -6,9 +6,11 @@ meta:
 
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { Chart } from '@banmao/datav'
 import { t } from '@/locales'
+import DemoSource from '@/components/DemoSource/index.vue'
+import { buildDemoSource, toJs } from '@/utils/source'
 import {
   NColorPicker,
   NForm,
@@ -82,6 +84,46 @@ const formData = ref<FormType>({
   ],
   isGradient: true,
 })
+
+const horizontal = computed(() => formData.value.vertical && formData.value.type === 'bar')
+
+const chartXAxis = computed(() => ({ type: horizontal.value ? 'value' : 'category' }))
+const chartYAxis = computed(() => ({ type: horizontal.value ? 'category' : 'value' }))
+
+const chartSeries = computed(() => [
+  {
+    type: formData.value.type,
+    name: t('datav.seriesSales'),
+    color: formData.value.isGradient ? formData.value.colors[0] : formData.value.color[0],
+  },
+  {
+    type: formData.value.type,
+    name: t('datav.seriesVisits'),
+    color: formData.value.isGradient ? formData.value.colors[1] : formData.value.color[1],
+  },
+])
+
+const chartSource = computed(() =>
+  buildDemoSource({
+    component: 'Chart',
+    constants: `const chartTitle = ${toJs({ text: formData.value.title })}
+
+const seriesType = ${toJs(chartSeries.value)}
+
+const data = ${toJs(data.value)}`,
+    props: [
+      'theme="auto"',
+      ':title="chartTitle"',
+      ':legend="{ top: 8, right: 12 }"',
+      'trigger-type="axis"',
+      `:bar-width="${formData.value.barWidth}"`,
+      `:x-axis="{ type: '${chartXAxis.value.type}' }"`,
+      `:y-axis="{ type: '${chartYAxis.value.type}' }"`,
+      ':series-type="seriesType"',
+      ':data="data"',
+    ],
+  }),
+)
 </script>
 
 <template>
@@ -181,20 +223,9 @@ const formData = ref<FormType>({
               :legend="{ top: 8, right: 12 }"
               triggerType="axis"
               :barWidth="formData.barWidth"
-              :xAxis="{ type: formData.vertical && formData.type === 'bar' ? 'value' : 'category' }"
-              :yAxis="{ type: formData.vertical && formData.type === 'bar' ? 'category' : 'value' }"
-              :seriesType="[
-                {
-                  type: formData.type,
-                  name: t('datav.seriesSales'),
-                  color: formData.isGradient ? formData.colors[0] : formData.color[0],
-                },
-                {
-                  type: formData.type,
-                  name: t('datav.seriesVisits'),
-                  color: formData.isGradient ? formData.colors[1] : formData.color[1],
-                },
-              ]"
+              :xAxis="chartXAxis"
+              :yAxis="chartYAxis"
+              :seriesType="chartSeries"
               :data="data"
             />
           </div>
@@ -202,6 +233,7 @@ const formData = ref<FormType>({
         <p class="stage-note">
           {{ t('datav.barLineStageNote') }}
         </p>
+        <DemoSource :code="chartSource" />
       </section>
     </div>
   </div>

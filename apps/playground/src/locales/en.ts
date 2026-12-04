@@ -89,6 +89,8 @@ export default {
     installCopied: 'Install command copied',
     showCode: 'Show code',
     hideCode: 'Hide code',
+    viewSource: 'View example source',
+    hideSource: 'Hide example source',
     resetDemo: 'Reset demo',
     codeCopied: 'Code copied',
     demoCopied: 'Demo code copied',
