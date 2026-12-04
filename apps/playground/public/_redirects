@@ -1,0 +1,2 @@
+# SPA fallback: deep links such as /blocks and /examples/blocks/login/* are client-side routes
+/*    /index.html   200
