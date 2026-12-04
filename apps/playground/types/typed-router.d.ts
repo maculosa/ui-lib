@@ -44,6 +44,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/blocks/dashboard': RouteRecordInfo<
+      '/blocks/dashboard',
+      '/blocks/dashboard',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/blocks/login': RouteRecordInfo<
       '/blocks/login',
       '/blocks/login',
@@ -54,6 +61,13 @@ declare module 'vue-router/auto-routes' {
     '/blocks/overview': RouteRecordInfo<
       '/blocks/overview',
       '/blocks/overview',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/blocks/register': RouteRecordInfo<
+      '/blocks/register',
+      '/blocks/register',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -121,6 +135,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/en/blocks/dashboard': RouteRecordInfo<
+      '/en/blocks/dashboard',
+      '/en/blocks/dashboard',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/en/blocks/login': RouteRecordInfo<
       '/en/blocks/login',
       '/en/blocks/login',
@@ -131,6 +152,13 @@ declare module 'vue-router/auto-routes' {
     '/en/blocks/overview': RouteRecordInfo<
       '/en/blocks/overview',
       '/en/blocks/overview',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/en/blocks/register': RouteRecordInfo<
+      '/en/blocks/register',
+      '/en/blocks/register',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -516,6 +544,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/pages/blocks/dashboard.md': {
+      routes:
+        | '/blocks/dashboard'
+      views:
+        | never
+    }
     'src/pages/blocks/login.md': {
       routes:
         | '/blocks/login'
@@ -525,6 +559,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/blocks/overview.md': {
       routes:
         | '/blocks/overview'
+      views:
+        | never
+    }
+    'src/pages/blocks/register.md': {
+      routes:
+        | '/blocks/register'
       views:
         | never
     }
@@ -582,6 +622,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/pages/en/blocks/dashboard.md': {
+      routes:
+        | '/en/blocks/dashboard'
+      views:
+        | never
+    }
     'src/pages/en/blocks/login.md': {
       routes:
         | '/en/blocks/login'
@@ -591,6 +637,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/en/blocks/overview.md': {
       routes:
         | '/en/blocks/overview'
+      views:
+        | never
+    }
+    'src/pages/en/blocks/register.md': {
+      routes:
+        | '/en/blocks/register'
       views:
         | never
     }

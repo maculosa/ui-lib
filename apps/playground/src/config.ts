@@ -116,8 +116,8 @@ const blocksRaw: RawItem[] = [
   { key: 'sidebar.blocksOverview', url: '/blocks/overview', mirrored: true },
   { key: 'sidebar.blocksGallery', url: '/blocks' },
   { key: 'sidebar.blocksLogin', url: '/blocks/login', mirrored: true },
-  { key: 'sidebar.blocksRegister', planned: true },
-  { key: 'sidebar.blocksDashboard', planned: true },
+  { key: 'sidebar.blocksRegister', url: '/blocks/register', mirrored: true },
+  { key: 'sidebar.blocksDashboard', url: '/blocks/dashboard', mirrored: true },
 ]
 
 const uiRaw: RawItem[] = [{ key: 'sidebar.uiOverview', url: '/ui', mirrored: true }]
@@ -160,7 +160,7 @@ export const navItems = computed<NavItem[]>(() =>
   navRaw.map(item => ({
     name: t(item.key),
     url: item.mirrored ? toLocalePath(item.url!, locale.value) : item.url!,
-  })),
+  }))
 )
 
 export const sidebar = computed<Record<string, SidebarItem[]>>(() => ({

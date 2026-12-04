@@ -15,46 +15,96 @@ interface BlockItem {
   tag: string
 }
 
-const blocks: BlockItem[] = [
+interface BlockGroup {
+  key: string
+  titleKey: string
+  items: BlockItem[]
+}
+
+const groups: BlockGroup[] = [
   {
-    name: 'Simple Login',
-    descKey: 'blocks.simpleLoginDesc',
-    url: '/examples/blocks/login/simple-login',
-    tag: 'SIMPLE',
+    key: 'login',
+    titleKey: 'blocks.categoryLogin',
+    items: [
+      {
+        name: 'Simple Login',
+        descKey: 'blocks.simpleLoginDesc',
+        url: '/examples/blocks/login/simple-login',
+        tag: 'SIMPLE',
+      },
+      {
+        name: 'Background Login',
+        descKey: 'blocks.backgroundLoginDesc',
+        url: '/examples/blocks/login/simple-bg-login',
+        tag: 'BACKGROUND',
+      },
+      {
+        name: 'Card Login',
+        descKey: 'blocks.cardLoginDesc',
+        url: '/examples/blocks/login/card-login',
+        tag: 'CARD',
+      },
+      {
+        name: 'Slot Login',
+        descKey: 'blocks.slotLoginDesc',
+        url: '/examples/blocks/login/slot-login',
+        tag: 'SLOT',
+      },
+      {
+        name: 'Two Column Login',
+        descKey: 'blocks.twoColumnLoginDesc',
+        url: '/examples/blocks/login/two-column-login',
+        tag: 'COLUMN',
+      },
+    ],
   },
   {
-    name: 'Background Login',
-    descKey: 'blocks.backgroundLoginDesc',
-    url: '/examples/blocks/login/simple-bg-login',
-    tag: 'BACKGROUND',
+    key: 'register',
+    titleKey: 'blocks.categoryRegister',
+    items: [
+      {
+        name: 'Simple Register',
+        descKey: 'blocks.registerSimpleDesc',
+        url: '/examples/blocks/register/simple-register',
+        tag: 'SIMPLE',
+      },
+      {
+        name: 'Background Register',
+        descKey: 'blocks.registerBackgroundDesc',
+        url: '/examples/blocks/register/simple-bg-register',
+        tag: 'BACKGROUND',
+      },
+      {
+        name: 'Card Register',
+        descKey: 'blocks.registerCardDesc',
+        url: '/examples/blocks/register/card-register',
+        tag: 'CARD',
+      },
+      {
+        name: 'Slot Register',
+        descKey: 'blocks.registerSlotDesc',
+        url: '/examples/blocks/register/slot-register',
+        tag: 'SLOT',
+      },
+      {
+        name: 'Two Column Register',
+        descKey: 'blocks.registerTwoColumnDesc',
+        url: '/examples/blocks/register/two-column-register',
+        tag: 'COLUMN',
+      },
+    ],
   },
   {
-    name: 'Card Login',
-    descKey: 'blocks.cardLoginDesc',
-    url: '/examples/blocks/login/card-login',
-    tag: 'CARD',
-  },
-  {
-    name: 'Slot Login',
-    descKey: 'blocks.slotLoginDesc',
-    url: '/examples/blocks/login/slot-login',
-    tag: 'SLOT',
-  },
-  {
-    name: 'Two Column Login',
-    descKey: 'blocks.twoColumnLoginDesc',
-    url: '/examples/blocks/login/two-column-login',
-    tag: 'COLUMN',
-  },
-  {
-    name: 'Register',
-    descKey: 'blocks.registerDesc',
-    tag: 'PLANNED',
-  },
-  {
-    name: 'Dashboard',
-    descKey: 'blocks.dashboardDesc',
-    tag: 'PLANNED',
+    key: 'dashboard',
+    titleKey: 'blocks.categoryDashboard',
+    items: [
+      {
+        name: 'Analytics Dashboard',
+        descKey: 'blocks.dashboardAnalyticsDesc',
+        url: '/examples/blocks/dashboard/analytics',
+        tag: 'ANALYTICS',
+      },
+    ],
   },
 ]
 
@@ -72,7 +122,7 @@ function isLoaded(url: string | undefined) {
 }
 
 function scaleThumbs() {
-  gridRef.value?.querySelectorAll<HTMLElement>('.block-thumb').forEach((thumb) => {
+  gridRef.value?.querySelectorAll<HTMLElement>('.block-thumb').forEach(thumb => {
     const iframe = thumb.querySelector('iframe')
     if (!iframe) return
     iframe.style.transform = `scale(${thumb.clientWidth / PREVIEW_WIDTH})`
@@ -96,59 +146,86 @@ onBeforeUnmount(() => {
       <h1 class="blocks-title">{{ t('blocks.galleryTitle') }}</h1>
       <p class="blocks-desc">
         {{ t('blocks.galleryDescLead') }}
-        <RouterLink to="/blocks/login">{{ t('blocks.galleryDescLink') }}</RouterLink>
+        <RouterLink to="/blocks/overview">{{ t('blocks.galleryDescLink') }}</RouterLink>
         {{ t('blocks.galleryDescTail') }}
       </p>
     </header>
 
-    <div ref="gridRef" class="blocks-grid">
-      <article
-        v-for="(block, index) in blocks"
-        :key="block.name"
-        class="block-card"
-        :class="{ 'is-planned': !block.url }"
-        :style="{ animationDelay: `${Math.min(index, 8) * 0.05}s` }"
-      >
-        <div v-if="block.url" class="block-thumb">
-          <iframe
-            :src="block.url"
-            :title="t('blocks.previewTitle', { name: block.name })"
-            loading="lazy"
-            tabindex="-1"
-            :class="{ 'is-loaded': isLoaded(block.url) }"
-            @load="markLoaded(block.url)"
-          />
-          <div v-if="!isLoaded(block.url)" class="block-thumb-loading" role="status">
-            <div class="block-thumb-loading-card" aria-hidden="true">
-              <span class="block-thumb-loading-title" />
-              <span class="block-thumb-loading-line" />
-              <span class="block-thumb-loading-line" />
-              <span class="block-thumb-loading-line is-short" />
-              <span class="block-thumb-loading-button" />
-            </div>
-            <span class="block-thumb-loading-text">{{ t('blocks.previewLoading') }}</span>
-          </div>
-          <a :href="block.url" target="_blank" class="block-thumb-overlay" :aria-label="t('blocks.openFullExampleLabel', { name: block.name })">
-            <span>
-              {{ t('blocks.openFullExample') }}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
-              </svg>
-            </span>
-          </a>
-        </div>
-        <div v-else class="block-thumb is-empty bm-dot-grid">
-          <span class="bm-mono-label">COMING SOON</span>
-        </div>
+    <div ref="gridRef" class="blocks-groups">
+      <section v-for="(group, groupIndex) in groups" :key="group.key" class="blocks-group">
+        <header class="blocks-group-head">
+          <h2>{{ t(group.titleKey) }}</h2>
+          <span class="bm-mono-label">
+            {{ String(group.items.length).padStart(2, '0') }} BLOCKS
+          </span>
+        </header>
 
-        <div class="block-meta">
-          <div class="block-meta-top">
-            <h2 class="block-name">{{ block.name }}</h2>
-            <span class="block-tag bm-mono-label" :class="{ 'is-planned': !block.url }">{{ block.tag }}</span>
-          </div>
-          <p class="block-desc">{{ t(block.descKey) }}</p>
+        <div class="blocks-grid">
+          <article
+            v-for="(block, index) in group.items"
+            :key="block.name"
+            class="block-card"
+            :class="{ 'is-planned': !block.url }"
+            :style="{ animationDelay: `${Math.min(groupIndex * 5 + index, 12) * 0.04}s` }"
+          >
+            <div v-if="block.url" class="block-thumb">
+              <iframe
+                :src="block.url"
+                :title="t('blocks.previewTitle', { name: block.name })"
+                loading="lazy"
+                tabindex="-1"
+                :class="{ 'is-loaded': isLoaded(block.url) }"
+                @load="markLoaded(block.url)"
+              />
+              <div v-if="!isLoaded(block.url)" class="block-thumb-loading" role="status">
+                <div class="block-thumb-loading-card" aria-hidden="true">
+                  <span class="block-thumb-loading-title" />
+                  <span class="block-thumb-loading-line" />
+                  <span class="block-thumb-loading-line" />
+                  <span class="block-thumb-loading-line is-short" />
+                  <span class="block-thumb-loading-button" />
+                </div>
+                <span class="block-thumb-loading-text">{{ t('blocks.previewLoading') }}</span>
+              </div>
+              <a
+                :href="block.url"
+                target="_blank"
+                class="block-thumb-overlay"
+                :aria-label="t('blocks.openFullExampleLabel', { name: block.name })"
+              >
+                <span>
+                  {{ t('blocks.openFullExample') }}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+              </a>
+            </div>
+            <div v-else class="block-thumb is-empty bm-dot-grid">
+              <span class="bm-mono-label">COMING SOON</span>
+            </div>
+
+            <div class="block-meta">
+              <div class="block-meta-top">
+                <h2 class="block-name">{{ block.name }}</h2>
+                <span class="block-tag bm-mono-label" :class="{ 'is-planned': !block.url }">
+                  {{ block.tag }}
+                </span>
+              </div>
+              <p class="block-desc">{{ t(block.descKey) }}</p>
+            </div>
+          </article>
         </div>
-      </article>
+      </section>
     </div>
   </div>
 </template>
@@ -182,6 +259,35 @@ onBeforeUnmount(() => {
   text-underline-offset: 3px;
 }
 
+.blocks-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.blocks-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--color-divider);
+}
+
+.blocks-group-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-foreground);
+}
+
+.blocks-group-head span {
+  color: var(--color-foreground-tertiary);
+}
+
 .blocks-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,7 +300,10 @@ onBeforeUnmount(() => {
   background: var(--color-surface);
   overflow: hidden;
   animation: bm-block-in 0.55s cubic-bezier(0.19, 1, 0.22, 1) both;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
 }
 .block-card:hover {
   border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-divider));
@@ -322,7 +431,11 @@ onBeforeUnmount(() => {
   align-items: flex-end;
   justify-content: flex-end;
   padding: 14px;
-  background: linear-gradient(to top, color-mix(in srgb, #141310 45%, transparent), transparent 55%);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, #141310 45%, transparent),
+    transparent 55%
+  );
   opacity: 0;
   transition: opacity 0.25s ease;
   text-decoration: none;
