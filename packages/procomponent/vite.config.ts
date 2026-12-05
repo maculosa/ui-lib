@@ -95,13 +95,28 @@ export default defineConfig(({ mode }) => {
     build: {
       // copyPublicDir: false,
       lib: {
-        entry: resolve(__dirname, 'src/index.ts'),
+        entry: {
+          index: resolve(__dirname, 'src/index.ts'),
+          v2: resolve(__dirname, 'src/v2/index.ts'),
+        },
         name: 'index',
         formats: ['es'],
-        fileName: 'index'
+        fileName: (_format, entryName) => `${entryName}.js`,
       },
       rollupOptions: {
-        external: ['vue', 'naive-ui', '@vueuse/core', 'vue-router', '@banmao/draw',  /^@iconify\/.*$/, /^@?icons-vue\/.*$/],
+        external: [
+          'vue',
+          'naive-ui',
+          '@vueuse/core',
+          'vue-router',
+          '@banmao/draw',
+          '@tanstack/vue-table',
+          'reka-ui',
+          'class-variance-authority',
+          '@lucide/vue',
+          /^@iconify\/.*$/,
+          /^@?icons-vue\/.*$/,
+        ],
         output: {
           globals: {
             vue: 'Vue',

@@ -27,6 +27,13 @@ const catalog: CatalogItem[] = [
     tags: ['CRUD', 'Schema'],
   },
   {
+    name: 'ProTable V2',
+    descKey: 'proTable',
+    category: 'display',
+    url: '/procomponent/ProTableV2',
+    tags: ['TanStack', 'Tailwind', 'shadcn-vue'],
+  },
+  {
     name: 'ProForm',
     descKey: 'proForm',
     category: 'entry',

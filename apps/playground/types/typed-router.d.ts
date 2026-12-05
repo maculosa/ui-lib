@@ -457,6 +457,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/procomponent/ProTableV2': RouteRecordInfo<
+      '/procomponent/ProTableV2',
+      '/procomponent/ProTableV2',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/procomponent/ProTabs': RouteRecordInfo<
       '/procomponent/ProTabs',
       '/procomponent/ProTabs',
@@ -895,6 +902,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/procomponent/ProTable.md': {
       routes:
         | '/procomponent/ProTable'
+      views:
+        | never
+    }
+    'src/pages/procomponent/ProTableV2.vue': {
+      routes:
+        | '/procomponent/ProTableV2'
       views:
         | never
     }
